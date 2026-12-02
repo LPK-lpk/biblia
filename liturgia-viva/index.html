@@ -163,6 +163,17 @@ mark.tm-hl{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
 .lit-leitura-ref{font-size:13px;font-weight:700;color:var(--text2);font-family:system-ui,sans-serif;margin-bottom:5px}
 .lit-texto{line-height:1.85;font-size:15.5px;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e}
 .lit-salmo-refrao{font-size:13.5px;font-weight:700;font-style:italic;color:var(--info);font-family:Georgia,serif;border-left:3px solid var(--info-bg);padding-left:10px;margin-bottom:6px;line-height:1.5}
+.lit-oe{font-size:14px;font-family:Georgia,serif;color:var(--text);line-height:1.8;padding:8px 12px;background:rgba(240,235,220,.6);border-radius:6px;border-left:3px solid var(--info)}
+.lit-oe-nome{font-size:16px;font-weight:700;color:var(--info)}
+.lit-oe-nota{font-size:12.5px;color:var(--text2);font-style:italic;margin-top:4px}
+.oe-btn{width:100%;justify-content:center;padding:9px;margin-top:10px;font-size:13px}
+.oe-busca{width:100%;font-size:14px;font-family:system-ui,sans-serif;padding:8px 10px;margin:10px 0 6px;border:1px solid var(--border2);border-radius:var(--r);background:rgba(255,252,240,.95);color:var(--text)}
+.oe-item{border-bottom:1px solid var(--border)}
+.oe-titulo{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;padding:10px 2px;font-size:14.5px;font-weight:700;font-family:Georgia,serif;color:var(--text);cursor:pointer}
+.oe-tag{font-size:10.5px;font-weight:700;font-family:system-ui,sans-serif;background:var(--info-bg);color:var(--info);padding:2px 7px;border-radius:20px;margin-left:4px;white-space:nowrap}
+.oe-detalhe{display:none;font-size:13.5px;font-family:Georgia,serif;color:var(--text2);line-height:1.7;padding:0 2px 12px}
+.oe-item.aberto .oe-detalhe{display:block}
+.oe-link{display:inline-block;margin-top:6px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--info)}
 .lit-estrofe{margin:0 0 12px}
 .lit-estrofe:last-child{margin-bottom:0}
 .lit-aclamacao{margin-top:8px;font-size:15.5px;font-weight:700;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e;line-height:1.7}
@@ -178,12 +189,6 @@ mark.tm-hl{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
 .lit-loading{text-align:center;padding:2rem;color:var(--text2);font-family:system-ui,sans-serif;font-size:13px}
 .lit-erro{color:var(--danger);font-size:13px;font-family:system-ui,sans-serif;padding:8px 0}
 
-/* ── COMENTÁRIO DO EVANGELISTA ───────────────────────────────── */
-.ev-btn{width:100%;justify-content:center;padding:8px;margin-top:10px;font-size:13px;background:linear-gradient(135deg,#1a4a2a,#2d7a45);color:#fff;border-color:#1a4a2a;box-shadow:0 2px 8px rgba(26,74,42,0.35)}
-.ev-btn:hover:not(:disabled){background:linear-gradient(135deg,#153d22,#256038)}
-.ev-box{margin-top:10px;padding:12px 14px;background:linear-gradient(135deg,rgba(232,245,235,0.9),rgba(220,240,228,0.9));border-radius:var(--r);border-left:4px solid #2d7a45;font-size:15px;font-family:Georgia,serif;line-height:1.9;color:#1a3a22}
-.ev-box-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#2d7a45;font-family:system-ui,sans-serif;margin-bottom:8px;display:flex;align-items:center;gap:5px}
-.ev-loading{font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;text-align:center;padding:12px;font-style:italic}
 
 /* ── HINÁRIO ─────────────────────────────────────────────────── */
 .hin-filtros{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
@@ -1701,14 +1706,115 @@ body.em-secao .card .dev-panel{display:block;margin-top:0;padding-top:0;border-t
       <div class="lit-sec-body" id="litsec-body-antifonas">${itens.join('')}</div>`;
   }
 
-  // Armazena evangelho atual para o comentário
-  let litEvangelhoAtual=[];
+  // Sugestão de Oração Eucarística (critérios da Instrução Geral do Missal Romano, n. 365)
+  function litSugerirOE(titulo,iso){
+    const t=String(titulo||'');
+    if(!t||!iso)return null;
+    const [,m,d]=iso.split('-').map(Number);
+    const tem=re=>re.test(t);
+    if(tem(/Paix[ãa]o do Senhor/i)&&tem(/6ª|Sexta/i))return{semMissa:true};
+    const domingo=new Date(iso+'T12:00:00').getDay()===0;
+    const solene=tem(/Solenidade/i),festa=tem(/,\s*Festa/i),memoria=tem(/Mem[óo]ria/i);
+    const oitavaNatal=(m===12&&d>=25)||(m===1&&d===1);
+    const comunicantesProprio=oitavaNatal||tem(/Epifania|Ceia do Senhor|Vig[íi]lia Pascal|Oitava da P[áa]scoa|Ressurrei[çc][ãa]o|Ascens[ãa]o|Pentecostes|^2º Domingo da P[áa]scoa/i);
+    const defuntos=tem(/Fi[ée]is Defuntos/i);
+    const comum=tem(/Tempo Comum/i);
+
+    let prefacio;
+    if(defuntos)prefacio='dos Fiéis Defuntos';
+    else if(tem(/Advento/i))prefacio=(m===12&&d>=17)?'do Advento II':'do Advento I';
+    else if(tem(/Quaresma|Cinzas/i))prefacio='da Quaresma';
+    else if(tem(/Semana Santa/i)&&!tem(/Ceia/i))prefacio='da Paixão do Senhor';
+    else if(tem(/Ceia do Senhor/i))prefacio='da Santíssima Eucaristia';
+    else if(tem(/Epifania|Ascens[ãa]o|Pentecostes/i))prefacio='próprio da solenidade';
+    else if(tem(/P[áa]scoa|Pascal/i))prefacio='da Páscoa';
+    else if(tem(/Natal/i))prefacio='do Natal';
+    else if(solene||festa)prefacio='próprio da celebração';
+    else if(memoria)prefacio='dos Santos, ou o do tempo litúrgico';
+    else if(comum&&domingo)prefacio='um dos Domingos do Tempo Comum';
+    else if(comum)prefacio='comum, ou o da própria Oração Eucarística';
+    else if(oitavaNatal)prefacio='do Natal';
+    else prefacio='o próprio da celebração';
+
+    let principal,alternativa,motivo;
+    if(defuntos){principal='III';alternativa='II';motivo='Permite recordar os falecidos na própria oração.';}
+    else if(comunicantesProprio){principal='I';alternativa='III';motivo='A celebração tem partes próprias no Cânon Romano.';}
+    else if(tem(/Ap[óo]stolo/i)&&(solene||festa)){principal='I';alternativa='III';motivo='Festa de apóstolo: o Cânon Romano recorda os Apóstolos.';}
+    else if(domingo||solene||festa){principal='III';alternativa=(domingo&&comum)?'I ou IV':'I';motivo='Recomendada para domingos e dias festivos.';}
+    else{principal='II';alternativa='III';motivo=memoria?'Adequada às memórias dos santos.':'Mais indicada para os dias de semana.';}
+    return{principal,alternativa,prefacio,motivo};
+  }
+
+  const OE_BASE='https://hojeediadeliturgia.wordpress.com/';
+  const OE_LISTA=[
+    {id:'I',nome:'Oração Eucarística I (Cânon Romano)',uso:'Pode ser usada sempre. Própria para o Natal, a Páscoa, Pentecostes e festas dos santos nela citados.',prefacio:'o do dia',chaves:'canon romano natal pascoa pentecostes apostolos santos domingo',url:'https://homilias.com.br/oracao-eucaristica-i-missal-romano-2023/'},
+    {id:'II',nome:'Oração Eucarística II',uso:'Mais indicada para os dias de semana e ocasiões especiais.',prefacio:'tem o seu, mas aceita outro',chaves:'semana ferial memoria breve curta',url:OE_BASE+'2023/10/08/oracao-eucaristica-ii-nova-edicao-2023/'},
+    {id:'III',nome:'Oração Eucarística III',uso:'Preferida nos domingos e dias festivos.',prefacio:'combina com qualquer prefácio',chaves:'domingo festa solenidade defuntos falecidos exequias',url:OE_BASE+'2023/10/12/oracao-eucaristica-iii-nova-edicao-2023/'},
+    {id:'IV',nome:'Oração Eucarística IV',uso:'Domingos do Tempo Comum e Missas sem prefácio próprio. Percorre a história da salvação.',prefacio:'próprio e fixo',chaves:'tempo comum domingo historia da salvacao',url:OE_BASE+'2023/10/29/oracao-eucaristica-iv-nova-edicao-2023/'},
+    {id:'V',nome:'Oração Eucarística V',uso:'Oração própria do Brasil.',chaves:'brasil congresso eucaristico',url:OE_BASE+'2023/11/05/oracao-eucaristica-v-nova-edicao-2023/'},
+    {id:'R1',nome:'Sobre a Reconciliação I',uso:'Celebrações com tema de reconciliação e conversão, como na Quaresma.',chaves:'reconciliacao perdao penitencia conversao quaresma',url:OE_BASE+'2024/06/02/oracao-eucaristica-r1-sobre-a-reconciliacao-i/'},
+    {id:'R2',nome:'Sobre a Reconciliação II',uso:'Celebrações com tema de reconciliação, paz e conversão.',chaves:'reconciliacao perdao paz penitencia conversao quaresma',url:OE_BASE+'2024/06/02/oracao-eucaristica-r2-sobre-a-reconciliacao-ii/'},
+    {id:'D1',nome:'Para Diversas Circunstâncias I',uso:'Tema: a Igreja a caminho da unidade.',chaves:'igreja unidade diversas circunstancias necessidades vi-a',url:OE_BASE+'2024/05/26/oracao-eucaristica-d1-para-diversas-circunstancias-1/'},
+    {id:'D2',nome:'Para Diversas Circunstâncias II',uso:'Tema: Deus conduz sua Igreja no caminho da salvação.',chaves:'igreja salvacao vocacoes diversas circunstancias necessidades vi-b',url:OE_BASE+'2024/05/26/oracao-eucaristica-d2-para-diversas-circunstancias-2/'},
+    {id:'D3',nome:'Para Diversas Circunstâncias III',uso:'Tema: Jesus, caminho para o Pai.',chaves:'jesus caminho pai evangelizacao diversas circunstancias necessidades vi-c',url:OE_BASE+'2024/05/26/oracao-eucaristica-d3-para-diversas-circunstancias-3/'},
+    {id:'D4',nome:'Para Diversas Circunstâncias IV',uso:'Tema: Jesus que passa fazendo o bem.',chaves:'jesus bem caridade pobres doentes diversas circunstancias necessidades vi-d',url:OE_BASE+'2024/05/26/oracao-eucaristica-d4-para-diversas-circunstancias-iv/'},
+  ];
+  const oeNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+  function litRenderListaOE(sugerida){
+    const itens=OE_LISTA.map(o=>`<div class="oe-item" data-busca="${oeNorm(o.id+' '+o.nome+' '+o.uso+' '+o.chaves)}">
+        <button type="button" class="oe-titulo" onclick="litAbrirOE(this)">${o.nome}${o.id===sugerida?' <span class="oe-tag">sugerida</span>':''}</button>
+        <div class="oe-detalhe">
+          <div>${o.uso}</div>
+          ${o.prefacio?`<div><strong>Prefácio:</strong> ${o.prefacio}</div>`:''}
+          <a class="oe-link" href="${o.url}" target="_blank" rel="noopener">Abrir o texto completo ↗</a>
+        </div>
+      </div>`).join('');
+    return`<button type="button" class="btn-primary oe-btn" id="oe-btn" onclick="litAlternarOE()"><i class="ti ti-search"></i> Escolher Oração Eucarística</button>
+      <div id="oe-painel" hidden>
+        <input type="search" class="oe-busca" id="oe-busca" placeholder="Buscar: domingo, reconciliação, III…" oninput="litBuscarOE(this.value)" aria-label="Buscar Oração Eucarística"/>
+        ${itens}
+        <div class="lit-oe-nota" id="oe-vazio" hidden>Nenhuma oração encontrada.</div>
+        <div class="lit-oe-nota">Os textos abrem em sites independentes. Na celebração, vale o Missal Romano.</div>
+      </div>`;
+  }
+
+  window.litAlternarOE=function(){const p=$('oe-painel');p.hidden=!p.hidden;};
+  window.litAbrirOE=function(btn){btn.parentElement.classList.toggle('aberto');};
+  window.litBuscarOE=function(q){
+    const termos=oeNorm(q).split(/\s+/).filter(Boolean);
+    let n=0;
+    document.querySelectorAll('#oe-painel .oe-item').forEach(el=>{
+      // palavras curtas (I, II, R1…) precisam coincidir por inteiro
+      const palavras=el.dataset.busca.split(/[^a-z0-9-]+/);
+      const ok=termos.every(t=>t.length<=3?palavras.includes(t):el.dataset.busca.includes(t));
+      el.hidden=!ok;if(ok)n++;
+    });
+    $('oe-vazio').hidden=n>0;
+  };
+
+  function litRenderOE(titulo,iso){
+    const s=litSugerirOE(titulo,iso);
+    if(!s)return'';
+    const nomes={I:'I (Cânon Romano)',II:'II',III:'III'};
+    const corpo=s.semMissa
+      ?'<div class="lit-oracao">Neste dia não se celebra a Missa, por isso não há Oração Eucarística.</div>'
+      :`<div class="lit-oe">
+          <div class="lit-oe-nome">Oração Eucarística ${nomes[s.principal]}</div>
+          <div><strong>Prefácio:</strong> ${litEsc(s.prefacio)}</div>
+          <div><strong>Também pode ser:</strong> ${s.alternativa}</div>
+          <div class="lit-oe-nota">${s.motivo} A escolha final é do sacerdote que preside.</div>
+        </div>${litRenderListaOE(s.principal)}`;
+    return`<div class="lit-divider"></div>
+      <div class="lit-sec-label open" id="litsec-lbl-oe" onclick="litToggleSec('oe')">
+        <i class="ti ti-chevron-right"></i> Oração Eucarística sugerida
+      </div>
+      <div class="lit-sec-body open" id="litsec-body-oe">${corpo}</div>`;
+  }
 
   function litRender(lit){
     const cor=lit.cor||'Verde';
-    litEvangelhoAtual=lit.evangelho||[];
     $('lit-subtitle-header').textContent=lit.liturgia||'Liturgia Diária';
-    const temEv=lit.evangelho&&lit.evangelho.length>0;
     $('lit-content').innerHTML=`
       <div class="lit-titulo">${litEsc(lit.liturgia||'')}</div>
       <span class="lit-cor ${litEsc(cor)}"><i class="ti ti-circle-filled" style="font-size:8px"></i> ${litEsc(cor)}</span>
@@ -1719,9 +1825,9 @@ body.em-secao .card .dev-panel{display:block;margin-top:0;padding-top:0;border-t
       ${lit.tem_segunda?litRenderLeitura('Segunda Leitura','ti-book-2',lit.segundaLeitura):''}
       ${lit.tem_segunda&&lit.segundaLeitura.length?'<div class="lit-divider"></div>':''}
       ${litRenderLeitura('Evangelho','ti-star',lit.evangelho)}
-      ${temEv?`<button class="btn-primary ev-btn" onclick="gerarComentario()"><i class="ti ti-sparkles"></i> Comentário do Evangelista</button><div id="ev-comentario"></div>`:''}
       ${litRenderSecao('coleta','Oração de Entrada (Coleta)',lit.oracao_coleta)}
       ${litRenderSecao('oferendas','Oração sobre as Oferendas',lit.oracao_oferendas)}
+      ${litRenderOE(lit.liturgia,litDataAtual)}
       ${litRenderSecao('comunhao','Oração após a Comunhão',lit.oracao_comunhao)}
       ${litRenderAntifonas(lit.antifona_entrada,lit.antifona_comunhao)}`;
   }
@@ -1755,51 +1861,6 @@ body.em-secao .card .dev-panel{display:block;margin-top:0;padding-top:0;border-t
   };
 
   window.litNavDia=function(n){litCarregarData(addDias(litDataAtual,n));};
-
-  // ── COMENTÁRIO DO EVANGELISTA ────────────────────────────────
-  window.gerarComentario=async function(){
-    const box=$('ev-comentario');
-    if(!box)return;
-    if(!litEvangelhoAtual||!litEvangelhoAtual.length){
-      box.innerHTML='<div class="ev-loading">Evangelho não disponível.</div>';return;
-    }
-    const ev=litEvangelhoAtual[0];
-    const ref=ev.referencia||'';
-    const texto=ev.texto||'';
-    box.innerHTML='<div class="ev-loading"><i class="ti ti-loader"></i> O Evangelista está meditando…</div>';
-    try{
-      const res=await fetch('https://api.anthropic.com/v1/messages',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          model:'claude-sonnet-4-6',
-          max_tokens:1000,
-          system:`Você é um exegeta católico experiente, respeitoso da Tradição e do Magistério da Igreja.
-Escreva UM parágrafo de contextualização histórica e teológica do trecho do Evangelho fornecido.
-O comentário deve:
-- Situar o texto no contexto cultural e histórico do tempo de Jesus
-- Destacar o sentido teológico central da perícope
-- Ser acessível a fiéis leigos, sem jargão acadêmico excessivo
-- Ter entre 120 e 180 palavras
-- Ser escrito em português do Brasil, tom pastoral e respeitoso
-Responda APENAS com o parágrafo, sem título, sem saudação, sem assinatura.`,
-          messages:[{role:'user',content:`Referência: ${ref}
-
-Texto:
-${texto}`}]
-        })
-      });
-      const data=await res.json();
-      const comentario=data.content&&data.content[0]&&data.content[0].text||'';
-      if(!comentario)throw new Error('Resposta vazia');
-      box.innerHTML=`<div class="ev-box">
-        <div class="ev-box-header"><i class="ti ti-sparkles"></i> Comentário — ${litEsc(ref)}</div>
-        ${litEsc(comentario)}
-      </div>`;
-    }catch(e){
-      box.innerHTML=`<div class="ev-loading" style="color:var(--danger)"><i class="ti ti-alert-circle"></i> Erro ao gerar comentário. Tente novamente.</div>`;
-    }
-  };
 
   // ── HINÁRIO ──────────────────────────────────────────────────
   let hinLoaded=false, hinAberto=false;
