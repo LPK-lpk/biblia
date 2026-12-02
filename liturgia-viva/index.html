@@ -1,1871 +1,412 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Liturgia Viva: Guia Católico</title>
-<link rel="manifest" href="/biblia/liturgia-viva/manifest.json"/>
-<link rel="icon" href="/biblia/liturgia-viva/icon-192.png"/>
-<meta name="theme-color" content="#5b3a8c"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verso & Voz — Músicas feitas sob medida</title>
+<meta name="description" content="Verso & Voz: uma canção original com a história de quem você ama. Ouça a amostra antes de pagar." />
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --info:#5b3a8c;--info-bg:#ede8f8;
-  --danger:#a32d2d;--teal:#0f6e56;--teal-bg:#e1f5ee;
-  --amber:#854f0b;--amber-bg:#faeeda;
-  --purple:#534ab7;--purple-bg:#eeedfe;
-  --text:#2c1a0e;--text2:#6b4c2a;--text3:#a8865a;
-  --border:rgba(140,90,30,0.25);--border2:rgba(140,90,30,0.35);
-  --r:8px;--rl:12px;
-}
-body{
-  margin:0;min-height:100vh;
-  font-family:Georgia,'Times New Roman',serif;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse 900px 700px at 50% -8%, rgba(255,196,120,0.16), transparent 60%),
-    linear-gradient(160deg,#3a2560 0%,#241748 32%,#170f30 62%,#0d0a1a 100%);
-  background-attachment:fixed;
-}
-body::before{content:'';position:fixed;inset:0;background:rgba(5,15,40,0.42);pointer-events:none;z-index:0}
-.wrapper{position:relative;z-index:1;display:flex;justify-content:center;padding:1.2rem 1rem 3rem;min-height:100vh}
-.app{width:100%;max-width:720px}
-.header{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem}
-.header h1{font-size:22px;font-weight:700;color:#fff;letter-spacing:0.03em;text-shadow:0 2px 12px rgba(0,0,0,0.8);margin-bottom:1px}
-.header-sub{font-size:11px;color:rgba(255,255,255,0.7);font-family:system-ui,sans-serif;letter-spacing:0.06em;text-shadow:0 1px 6px rgba(0,0,0,0.6)}
-.card{background:rgba(253,248,239,0.93);border-radius:var(--rl);border:1px solid rgba(255,220,120,0.4);padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 4px 24px rgba(0,0,0,0.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-label.lbl{display:block;font-size:11px;color:var(--text2);margin-bottom:4px;font-family:system-ui,sans-serif;font-weight:700;letter-spacing:0.05em;text-transform:uppercase}
-input,select{width:100%;padding:8px 10px;border:1px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:system-ui,sans-serif;background:rgba(255,252,240,0.95);color:var(--text);outline:none;transition:border-color .15s}
-input:focus,select:focus{border-color:var(--info);box-shadow:0 0 0 2px rgba(91,58,140,0.2)}
-input::placeholder{color:var(--text3);font-style:italic}
-input:disabled{opacity:0.55;cursor:not-allowed}
-button{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1px solid var(--border2);border-radius:var(--r);background:rgba(255,252,240,0.95);color:var(--text);font-size:14px;font-family:system-ui,sans-serif;cursor:pointer;transition:background .12s}
-button:hover:not(:disabled){background:rgba(245,235,210,0.98)}
-button:disabled{opacity:.4;cursor:default}
-.btn-primary{background:linear-gradient(135deg,#5b3a8c,#7b5aac);color:#fff;border-color:#4a2a7a;box-shadow:0 2px 8px rgba(91,58,140,0.4)}
-.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#4a2a7a,#6a4a9c)}
-.smart-row{display:flex;gap:8px;margin-bottom:8px}
-.smart-row input{flex:1;font-size:15px;padding:9px 12px}
-.examples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
-.ex-tag{font-size:11px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--border2);background:rgba(255,250,240,0.8);color:var(--text2);cursor:pointer;font-family:system-ui,sans-serif;transition:background .1s}
-.ex-tag:hover{background:var(--info-bg);color:var(--info);border-color:var(--info)}
-.section-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);cursor:pointer;font-family:system-ui,sans-serif;padding:2px 0;user-select:none}
-.section-toggle i{font-size:14px;transition:transform .2s}
-.section-toggle.open i{transform:rotate(90deg)}
-.manual-form{display:none;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
-.manual-form.open{display:block}
-.dev-header{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
-.dev-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#5b3a8c,#7d55b5);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(91,58,140,.35)}
-.dev-icon i{font-size:23px;color:#fff}
-.dev-title{font-size:17px;font-weight:700;color:var(--info);font-family:Georgia,serif;line-height:1.2}
-.dev-subtitle{font-size:12px;color:var(--text2);font-family:system-ui,sans-serif;margin-top:2px}
-.dev-chevron{margin-left:auto;font-size:20px;color:var(--info);transition:transform .2s;flex-shrink:0}
-.dev-header.open .dev-chevron{transform:rotate(90deg)}
-.dev-panel{display:none;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
-.dev-panel.open{display:block}
-.dev-cat{font-size:11px;font-weight:700;color:var(--info);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:5px}
-.dev-cat:first-child{margin-top:2px}
-.dev-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border:0.5px solid var(--border2);border-radius:var(--r);margin-bottom:6px;cursor:pointer;font-size:14px;font-family:system-ui,sans-serif;color:var(--text);background:#fdf8ef}
-.dev-item:hover{background:var(--info-bg)}
-.dev-item i{color:var(--info);font-size:14px;flex-shrink:0}
-.dev-item .dev-sub{font-size:11px;color:var(--text2);margin-left:auto;text-align:right}
-.oracao-texto{white-space:pre-wrap;line-height:1.9;font-size:16px;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e}
-.terco-parte{margin-bottom:.9rem;padding-left:10px;border-left:3px solid var(--info-bg)}
-.terco-local{font-size:11px;font-weight:700;color:var(--info);text-transform:uppercase;letter-spacing:.04em;font-family:system-ui,sans-serif;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.terco-rep{font-size:10px;background:var(--info-bg);color:var(--info);padding:1px 7px;border-radius:20px;font-weight:700}
-.terco-misterios{margin:4px 0 0 0;padding-left:18px;font-size:14.5px;font-family:Georgia,serif;color:#2c1a0e;line-height:1.7}
-.terco-grupo{font-size:13px;font-weight:700;color:var(--info);font-family:system-ui,sans-serif;margin-top:8px;text-transform:capitalize}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.livro-wrap{position:relative}
-.livro-dd{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fdf8ef;border:1px solid var(--border2);border-radius:var(--r);z-index:200;max-height:260px;overflow-y:auto;box-shadow:0 8px 28px rgba(0,0,0,0.3)}
-.livro-dd-item{padding:8px 12px;cursor:pointer;font-size:14px;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--text);border-bottom:0.5px solid rgba(140,90,30,0.1)}
-.livro-dd-item:last-child{border-bottom:none}
-.livro-dd-item:hover{background:var(--info-bg)}
-.livro-abbrev{font-size:12px;font-weight:700;color:var(--info);background:var(--info-bg);padding:1px 7px;border-radius:20px;min-width:32px;text-align:center;font-family:system-ui,sans-serif}
-.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap;font-family:system-ui,sans-serif}
-.badge-at{background:var(--amber-bg);color:var(--amber)}
-.badge-nt{background:var(--teal-bg);color:var(--teal)}
-.badge-sl{background:var(--purple-bg);color:var(--purple)}
-.badge-lit{background:#e8f5e8;color:#2d6a2d}
-.ref-header{background:linear-gradient(135deg,#ede8f8,#e0d8f5);border-radius:var(--rl);padding:.8rem 1rem;margin-bottom:1rem;display:flex;align-items:flex-start;gap:10px;border:1px solid rgba(91,58,140,0.2)}
-.ref-title{font-size:17px;font-weight:700;color:var(--info);margin-bottom:4px;font-family:Georgia,serif}
-.ref-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ref-meta span{font-size:12px;color:var(--text2);font-family:system-ui,sans-serif}
-.verses{line-height:2.2;font-size:16px;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e}
-.verses sup{font-size:10px;font-weight:700;color:var(--info);margin-right:2px;vertical-align:super;font-family:system-ui,sans-serif}
-.verse-part{font-size:10px;color:var(--teal);font-family:system-ui,sans-serif;font-weight:600;margin-left:1px;vertical-align:super}
-.multi-ref{margin-bottom:1.2rem}
-.multi-ref-title{font-size:12px;font-weight:600;color:var(--info);font-family:system-ui,sans-serif;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em}
-.msg{text-align:center;padding:2.5rem 1rem;color:rgba(255,255,255,0.5);font-size:14px;font-family:system-ui,sans-serif}
-.msg i{font-size:38px;display:block;margin-bottom:10px;opacity:.5}
-.err-msg{color:#ffaaaa}
-.loading{color:rgba(255,255,255,0.6)}
-.search-result{margin-top:10px}
-.search-result:empty{display:none}
-.search-result .card{background:rgba(255,250,240,0.7);box-shadow:none;border:1px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:.6rem}
-.search-result .msg{color:var(--text2);padding:.6rem .5rem}
-.search-result .msg i{font-size:20px;margin-bottom:4px}
-.search-result .err-msg{color:var(--danger)}
-.tm-intro{font-size:12.5px;color:var(--text2);font-family:system-ui,sans-serif;margin-bottom:10px;line-height:1.55}
-.tm-cat{font-size:11px;font-weight:700;color:var(--info);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;font-family:system-ui,sans-serif}
-.tm-head{display:flex;align-items:flex-start;gap:10px;background:linear-gradient(135deg,#ede8f8,#e0d8f5);border:1px solid rgba(91,58,140,0.2);border-radius:var(--rl);padding:.7rem .9rem;margin-bottom:6px}
-.tm-head h3{font-size:16px;color:var(--info);font-family:Georgia,serif;margin:0 0 3px;font-weight:700}
-.tm-desc{font-size:13.5px;color:var(--text2);line-height:1.55;font-family:Georgia,serif}
-.tm-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);font-family:system-ui,sans-serif;margin:16px 0 6px}
-.tm-sec small{font-weight:400;text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--text3)}
-.tm-nota{font-size:11.5px;color:var(--text3);font-family:system-ui,sans-serif;font-style:italic;margin:2px 0 8px;line-height:1.45}
-.tm-item{border:0.5px solid var(--border2);border-radius:var(--r);margin-bottom:6px;background:#fdf8ef;overflow:hidden}
-.tm-item-top{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;font-family:system-ui,sans-serif;user-select:none}
-.tm-item-top:hover{background:var(--info-bg)}
-.tm-item-txt{flex:1;min-width:0}
-.tm-ref{display:block;font-weight:700;font-size:13.5px;color:var(--info)}
-.tm-lbl{display:block;font-size:12.5px;color:var(--text2);line-height:1.35;margin-top:1px}
-.tm-chev{font-size:15px;color:var(--info);transition:transform .2s;flex-shrink:0}
-.tm-item.open>.tm-item-top .tm-chev,.tm-livro.open>.tm-livro-top .tm-chev{transform:rotate(90deg)}
-.tm-item-body{display:none;padding:4px 12px 12px;border-top:0.5px solid var(--border)}
-.tm-item.open>.tm-item-body{display:block}
-.tm-livro{border:0.5px solid var(--border2);border-radius:var(--r);margin-bottom:6px;background:#fdf8ef;overflow:hidden}
-.tm-livro-top{display:flex;align-items:center;gap:8px;padding:8px 10px 6px;cursor:pointer;font-family:system-ui,sans-serif;user-select:none}
-.tm-livro-top:hover{background:var(--info-bg)}
-.tm-livro-nome{font-weight:700;font-size:14px;color:var(--text)}
-.tm-cnt{font-size:11px;background:var(--info-bg);color:var(--info);padding:1px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
-.tm-livro-refs{padding:0 10px 8px;font-size:12px;color:var(--text2);font-family:system-ui,sans-serif;line-height:1.5;word-break:break-word}
-.tm-livro-corpo{display:none;padding:2px 12px 10px;border-top:0.5px solid var(--border)}
-.tm-livro.open>.tm-livro-corpo{display:block}
-.tm-v{padding:8px 0;border-bottom:0.5px dashed var(--border)}
-.tm-v:last-child{border-bottom:none}
-.tm-v-ref{display:inline-block;font-size:11.5px;font-weight:700;color:var(--info);font-family:system-ui,sans-serif;cursor:pointer;background:var(--info-bg);padding:1px 8px;border-radius:20px;margin-right:6px;user-select:none}
-.tm-v-txt{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.7;color:#2c1a0e}
-.tm-ctx{margin-top:6px;padding:8px 10px;background:rgba(240,235,220,0.7);border-left:3px solid var(--info-bg);border-radius:6px;font-family:Georgia,serif;font-size:14px;line-height:1.7}
-.tm-ctx[hidden]{display:none}
-.tm-ctx .foco{background:rgba(255,233,168,0.55);border-radius:3px}
-.tm-dica{font-size:11.5px;color:var(--text3);font-family:system-ui,sans-serif;margin-top:2px}
-.tm-v-txt sup,.tm-ctx sup{font-size:10px;font-weight:700;color:var(--info);margin-right:2px;vertical-align:super;font-family:system-ui,sans-serif}
-mark.tm-hl{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
-.tm-more{width:100%;justify-content:center;margin-top:8px;font-size:12.5px;padding:6px}
-.parse-preview{font-size:12px;color:var(--info);font-family:system-ui,sans-serif;margin-top:4px;min-height:16px;font-style:italic}
-
-/* ── LITURGIA DIÁRIA ─────────────────────────────────────────── */
-.lit-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.lit-nav button{padding:5px 10px;font-size:13px;font-family:system-ui,sans-serif}
-.lit-date-lbl{font-size:12px;color:var(--text2);font-family:system-ui,sans-serif;flex:1;text-align:center;font-weight:600}
-.lit-date-inp{width:100%;font-size:14px;font-family:system-ui,sans-serif;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--r);background:rgba(255,252,240,.95);color:var(--text);margin-bottom:10px}
-.lit-titulo{font-size:15px;font-weight:700;color:var(--info);font-family:Georgia,serif;margin-bottom:3px}
-.lit-cor{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:system-ui,sans-serif;font-weight:600;padding:2px 9px;border-radius:20px;margin-bottom:12px}
-.lit-cor.Verde   {background:#e8f5e8;color:#2d6a2d}
-.lit-cor.Branco  {background:#f5f5f5;color:#555}
-.lit-cor.Vermelho{background:#fde8e8;color:#a32d2d}
-.lit-cor.Roxo    {background:#ede8f8;color:#5b3a8c}
-.lit-cor.Rosa    {background:#fde8f2;color:#a02060}
-.lit-leitura{margin-bottom:14px}
-.lit-leitura-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--info);font-family:system-ui,sans-serif;display:flex;align-items:center;gap:5px;margin-bottom:4px}
-.lit-leitura-ref{font-size:13px;font-weight:700;color:var(--text2);font-family:system-ui,sans-serif;margin-bottom:5px}
-.lit-texto{line-height:1.85;font-size:15.5px;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e}
-.lit-salmo-refrao{font-size:13.5px;font-weight:700;font-style:italic;color:var(--info);font-family:Georgia,serif;border-left:3px solid var(--info-bg);padding-left:10px;margin-bottom:6px;line-height:1.5}
-.lit-divider{height:1px;background:var(--border);margin:14px 0}
-.lit-sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);font-family:system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:4px;user-select:none;padding:4px 0}
-.lit-sec-label i{transition:transform .2s}
-.lit-sec-label.open i{transform:rotate(90deg)}
-.lit-sec-body{display:none;margin-top:8px}
-.lit-sec-body.open{display:block}
-.lit-oracao{font-size:14px;font-family:Georgia,serif;color:var(--text2);line-height:1.8;white-space:pre-wrap}
-.lit-antifona{font-size:13.5px;font-family:Georgia,serif;font-style:italic;color:var(--text);line-height:1.7;padding:6px 10px;background:rgba(240,235,220,.6);border-radius:6px;border-left:3px solid var(--amber-bg);margin-bottom:8px}
-.lit-loading{text-align:center;padding:2rem;color:var(--text2);font-family:system-ui,sans-serif;font-size:13px}
-.lit-erro{color:var(--danger);font-size:13px;font-family:system-ui,sans-serif;padding:8px 0}
-
-/* ── COMENTÁRIO DO EVANGELISTA ───────────────────────────────── */
-.ev-btn{width:100%;justify-content:center;padding:8px;margin-top:10px;font-size:13px;background:linear-gradient(135deg,#1a4a2a,#2d7a45);color:#fff;border-color:#1a4a2a;box-shadow:0 2px 8px rgba(26,74,42,0.35)}
-.ev-btn:hover:not(:disabled){background:linear-gradient(135deg,#153d22,#256038)}
-.ev-box{margin-top:10px;padding:12px 14px;background:linear-gradient(135deg,rgba(232,245,235,0.9),rgba(220,240,228,0.9));border-radius:var(--r);border-left:4px solid #2d7a45;font-size:15px;font-family:Georgia,serif;line-height:1.9;color:#1a3a22}
-.ev-box-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#2d7a45;font-family:system-ui,sans-serif;margin-bottom:8px;display:flex;align-items:center;gap:5px}
-.ev-loading{font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;text-align:center;padding:12px;font-style:italic}
-
-/* ── HINÁRIO ─────────────────────────────────────────────────── */
-.hin-filtros{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.hin-filtros select{flex:1;min-width:120px;font-size:13px;padding:6px 8px}
-.hin-busca{display:flex;gap:8px;margin-bottom:10px}
-.hin-busca input{flex:1;font-size:14px;padding:7px 10px}
-.hin-lista{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto}
-.hin-item{padding:9px 12px;border:0.5px solid var(--border2);border-radius:var(--r);cursor:pointer;background:#fdf8ef;transition:background .1s}
-.hin-item:hover{background:var(--info-bg)}
-.hin-titulo{font-size:14px;font-weight:700;color:var(--text);font-family:system-ui,sans-serif}
-.hin-meta{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
-.hin-tag{font-size:10px;padding:1px 7px;border-radius:20px;font-family:system-ui,sans-serif;font-weight:600}
-.hin-tag-momento{background:var(--amber-bg);color:var(--amber)}
-.hin-tag-tempo{background:var(--teal-bg);color:var(--teal)}
-.hin-tag-rep{background:var(--purple-bg);color:var(--purple)}
-.hin-empty{font-size:13px;color:var(--text3);font-family:system-ui,sans-serif;text-align:center;padding:16px;font-style:italic}
-.hin-canto-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.hin-canto-titulo{font-size:17px;font-weight:700;color:var(--info);font-family:Georgia,serif}
-.hin-btn-voltar{font-size:12px;padding:4px 10px;white-space:nowrap;flex-shrink:0}
-.hin-cifra{font-family:'Courier New',monospace;font-size:14px;line-height:2.1;white-space:pre-wrap;color:#2c1a0e;background:rgba(240,235,220,.5);padding:12px;border-radius:var(--r);overflow-x:auto}
-.hin-cifra .acorde{color:#5b3a8c;font-weight:700}
-.hin-letra-pura{font-family:Georgia,serif;font-size:15px;line-height:2;white-space:pre-wrap;color:#2c1a0e}
-.hin-toggle-view{display:flex;gap:6px;margin-bottom:10px}
-.hin-toggle-view button{flex:1;justify-content:center;font-size:12px;padding:5px}
-.hin-toggle-view button.ativo{background:var(--info);color:#fff;border-color:var(--info)}
-.hin-loading{text-align:center;padding:1.5rem;color:var(--text2);font-family:system-ui,sans-serif;font-size:13px}
+  :root{
+    --bg:#0d0f1c; --card:#161a2e; --card2:#1d2240; --line:#2f3660;
+    --txt:#f3f4fb; --mut:#a3a8cf; --acc:#f5b544; --acc2:#6f7dff; --ok:#35d07f; --err:#ff5a6a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#232a5c 0%,var(--bg) 60%);color:var(--txt);
+       font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+  header{text-align:center;padding:12px 0 20px}
+  header .logo{font:700 36px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.5px}
+  header .logo span{color:var(--acc);font-style:italic}
+  h1{font-size:clamp(24px,6vw,34px);margin:6px 0 6px;line-height:1.15}
+  header p{color:var(--mut);margin:0 auto;max-width:520px}
+  .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px;color:var(--mut);font-size:13px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+  section h2{font-size:18px;margin:0 0 4px}
+  section .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+  .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.pkgs{grid-template-columns:1fr}}
+  .pkg{position:relative;cursor:pointer;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:16px;transition:.15s}
+  .pkg:hover{border-color:var(--acc2)}
+  .pkg input{position:absolute;opacity:0;pointer-events:none}
+  .pkg.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(245,181,68,.2)}
+  .pkg .t{font-weight:700;font-size:17px}
+  .pkg .p{font-size:26px;font-weight:800;margin:6px 0;color:var(--acc)}
+  .pkg ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+  .pkg .badge{position:absolute;top:-10px;right:12px;background:var(--acc);color:#1a1200;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  label small{font-weight:400;color:var(--mut)}
+  input[type=text],input[type=tel],input[type=date],select,textarea{
+    width:100%;background:#120c26;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc2);border-color:transparent}
+  .hint{color:var(--mut);font-size:13px;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{cursor:pointer;background:#120c26;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;user-select:none}
+  .chip input{display:none}
+  .chip.sel{background:var(--acc2);border-color:var(--acc2)}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mut);background:#120c26}
+  .drop:hover{border-color:var(--acc2)}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:12px}
+  .th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#120c26;border:1px solid var(--line)}
+  .th img{width:100%;height:100%;object-fit:cover}
+  .th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+  .th .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-size:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
+  .check input{margin-top:4px;width:18px;height:18px;flex:none}
+  .btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;color:#1a1200;cursor:pointer;
+       background:linear-gradient(90deg,#f5b544,#ff8a5c)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .resumo{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:15px}
+  .resumo b{font-size:22px;color:var(--acc)}
+  .err{background:rgba(255,90,106,.12);border:1px solid var(--err);color:#ffc2c8;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px;display:none}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  .done{display:none;text-align:center;padding:32px 8px}
+  .done .big{font-size:56px}
+  .done ol{text-align:left;max-width:460px;margin:16px auto;color:var(--mut)}
+  .whats{display:inline-block;margin-top:18px;background:#25d366;color:#0b2e17;font-weight:800;font-size:17px;padding:14px 22px;border-radius:12px;text-decoration:none}
+  .whats:hover{filter:brightness(1.05)}
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
-<div class="wrapper"><div class="app">
+<div class="wrap">
 
-  <div class="header">
-    <i class="ti ti-candle" style="font-size:28px;color:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.7))"></i>
-    <div>
-      <h1>Liturgia Viva</h1>
-      <div class="header-sub">Bíblia Ave Maria &middot; Missa do Dia &middot; Hinário</div>
-    </div>
-  </div>
+  <header>
+    <div class="logo">Verso <span>&amp;</span> Voz</div>
+    <h1>Uma canção feita só para quem você ama</h1>
+    <p>Conte a história, escolha o estilo e receba uma canção original com o nome e as memórias da pessoa homenageada.</p>
+    <div class="steps"><span>1. Preencha</span><span>2. Ouça a amostra</span><span>3. Pague por Pix</span><span>4. Receba completa</span></div>
+  </header>
 
-  <!-- BUSCA POR REFERÊNCIA (colapsável) -->
-  <div class="card">
-    <div class="dev-header" id="toggle-busca" onclick="toggleBusca()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#5b3a8c,#7d55b5)">
-        <i class="ti ti-search"></i>
+  <div id="formArea">
+  <form id="f" novalidate>
+
+    <section>
+      <h2 id="tituloPacote">1. Escolha o pacote</h2>
+      <p class="sub">Você só paga depois de ouvir a amostra.</p>
+      <div class="pkgs">
+        <label class="pkg sel" id="pkgMusica">
+          <input type="radio" name="pacote" value="musica" checked />
+          <div class="t">🎶 Só a música</div>
+          <div class="p" data-preco="musica"></div>
+          <ul><li>Letra e melodia originais</li><li>Áudio completo em alta qualidade</li><li>Amostra antes de pagar</li></ul>
+        </label>
+        <!-- Pacote com vídeo escondido até a geração do vídeo ficar pronta: para reativar, CFG.videoAtivo = true -->
+        <label class="pkg hidden" id="pkgVideo">
+          <span class="badge">MAIS ESCOLHIDO</span>
+          <input type="radio" name="pacote" value="musica_video" />
+          <div class="t">🎬 Música + vídeo</div>
+          <div class="p" data-preco="musica_video"></div>
+          <ul><li>Tudo do pacote de música</li><li>Vídeo com as suas fotos</li><li>Pronto para status e redes</li></ul>
+        </label>
       </div>
-      <div>
-        <div class="dev-title">Busca por referência</div>
-        <div class="dev-subtitle">Bíblia Ave Maria · cânon católico completo</div>
+    </section>
+
+    <section>
+      <h2>2. Seus dados</h2>
+      <p class="sub">Enviamos a amostra e o link final para o seu WhatsApp.</p>
+      <div class="grid">
+        <div><label for="cNome">Seu nome</label><input id="cNome" type="text" autocomplete="name" required /></div>
+        <div><label for="cTel">Seu WhatsApp (com DDD)</label><input id="cTel" type="tel" inputmode="tel" placeholder="(14) 99999-9999" autocomplete="tel" required /></div>
       </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-busca">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
-        <span style="font-size:11px;font-family:system-ui,sans-serif;color:var(--text2)">Versão:</span>
-        <span class="badge badge-sl" style="font-size:11px"><i class="ti ti-bible" style="font-size:10px;vertical-align:-1px;margin-right:3px"></i>Bíblia Ave Maria</span>
-        <span class="badge badge-at" style="font-size:11px">46 livros AT</span>
-        <span class="badge badge-nt" style="font-size:11px">27 livros NT</span>
+    </section>
+
+    <section>
+      <h2>3. Quem vai ser homenageado?</h2>
+      <div class="grid">
+        <div><label for="hNome">Nome da pessoa</label><input id="hNome" type="text" required /></div>
+        <div><label for="hApelido">Apelido carinhoso <small>(opcional)</small></label><input id="hApelido" type="text" /></div>
+        <div>
+          <label for="hRel">Quem é para você?</label>
+          <select id="hRel" required>
+            <option value="">Selecione</option>
+            <option>Namorado(a) / Marido / Esposa</option><option>Mãe</option><option>Pai</option>
+            <option>Filho(a)</option><option>Irmão(ã)</option><option>Amigo(a)</option>
+            <option>Avó / Avô</option><option>Colega de trabalho</option><option>Outro</option>
+          </select>
+        </div>
+        <div>
+          <label for="hOcasiao">Ocasião</label>
+          <select id="hOcasiao" required>
+            <option value="">Selecione</option>
+            <option>Aniversário</option><option>Namoro / Aniversário de namoro</option>
+            <option>Casamento / Bodas</option><option>Dia das Mães</option><option>Dia dos Pais</option>
+            <option>Dia dos Namorados</option><option>Formatura</option><option>Nascimento / Gravidez</option>
+            <option>Homenagem / Agradecimento</option><option>Outra</option>
+          </select>
+        </div>
+        <div><label for="hIdade">Idade que vai fazer <small>(opcional)</small></label><input id="hIdade" type="text" inputmode="numeric" /></div>
+        <div><label for="hData">Data da comemoração <small>(opcional)</small></label><input id="hData" type="date" /></div>
       </div>
-      <div class="smart-row">
-        <input id="inp-smart" placeholder="Jo 3,16a · Mt 5,1-12 · Gn 3,9-15.20 · Jo 3,16; Rm 8,1 · Mc 1,10s" autocomplete="off" spellcheck="false"/>
-        <button class="btn-primary" id="btn-smart"><i class="ti ti-search"></i> Buscar</button>
+    </section>
+
+    <section>
+      <h2>4. Conte a história</h2>
+      <p class="sub">Quanto mais detalhes, mais a música vai parecer com ela. Escreva do seu jeito.</p>
+      <div class="grid">
+        <div class="full">
+          <label for="hQuem">Como ela é? <small>(personalidade, jeito, o que faz)</small></label>
+          <textarea id="hQuem" placeholder="Ex.: Mulher forte, cuida de todo mundo, ama viajar, trabalha na saúde..."></textarea>
+        </div>
+        <div class="full">
+          <label for="hMem">Memórias e momentos marcantes</label>
+          <textarea id="hMem" placeholder="Ex.: Nos conhecemos na escola, a viagem para a praia, quando ela superou..." required></textarea>
+        </div>
+        <div class="full">
+          <label for="hFrases">Frases, apelidos ou palavras que precisam aparecer <small>(opcional)</small></label>
+          <textarea id="hFrases" style="min-height:70px" placeholder="Ex.: &quot;De um pontinho ao outro&quot;, nome dos filhos, cidade..."></textarea>
+        </div>
+        <div class="full">
+          <label for="hMsg">Mensagem final que você quer passar</label>
+          <textarea id="hMsg" style="min-height:80px" placeholder="Ex.: Que você saiba o quanto é amada..."></textarea>
+        </div>
+        <div class="full">
+          <label for="hEvitar">Algo que NÃO deve aparecer <small>(opcional)</small></label>
+          <input id="hEvitar" type="text" />
+        </div>
       </div>
-      <div id="parse-preview" class="parse-preview"></div>
-      <div id="result-smart" class="search-result"></div>
-      <div class="section-toggle" id="toggle-manual" onclick="toggleManual()" style="margin-top:8px">
-        <i class="ti ti-chevron-right"></i>
-        <span>Navegação manual por livro</span>
-      </div>
-      <div class="manual-form" id="manual-form">
-        <div class="filters">
-          <div>
-            <label class="lbl">Testamento</label>
-            <select id="sel-testamento">
-              <option value="">Selecione</option>
-              <option value="AT">Antigo Testamento</option>
-              <option value="NT">Novo Testamento</option>
-              <option value="SL">Salmos</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl">Livro</label>
-            <div class="livro-wrap">
-              <input id="inp-livro" placeholder="Carregando..." autocomplete="off" spellcheck="false" disabled/>
-              <div id="livro-dd" class="livro-dd" style="display:none"></div>
-            </div>
-          </div>
-          <div>
-            <label class="lbl">Capítulo</label>
-            <input id="inp-cap" type="number" min="1" placeholder="ex: 3"/>
-          </div>
-          <div>
-            <label class="lbl">Versículos</label>
-            <input id="inp-vers" placeholder="ex: 1-12 ou 16"/>
+    </section>
+
+    <section>
+      <h2>5. Estilo da música</h2>
+      <p class="sub">Escolha o estilo e o clima. Pode marcar mais de um clima.</p>
+      <div class="grid">
+        <div>
+          <label for="sEstilo">Estilo musical</label>
+          <select id="sEstilo" required>
+            <option value="">Selecione</option>
+            <option>Sertanejo</option><option>Pop</option><option>MPB</option><option>Forró</option>
+            <option>Gospel</option><option>Funk</option><option>Pagode / Samba</option>
+            <option>Rock</option><option>Balada romântica</option><option>Deixo a critério de vocês</option>
+          </select>
+        </div>
+        <div>
+          <label for="sVoz">Voz</label>
+          <select id="sVoz">
+            <option>Sem preferência</option><option>Voz feminina</option><option>Voz masculina</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Clima</label>
+          <div class="chips" id="climas">
+            <label class="chip"><input type="checkbox" value="emocionante" />💗 Emocionante</label>
+            <label class="chip"><input type="checkbox" value="romântica" />😍 Romântica</label>
+            <label class="chip"><input type="checkbox" value="animada" />🎉 Animada</label>
+            <label class="chip"><input type="checkbox" value="divertida" />😄 Divertida</label>
+            <label class="chip"><input type="checkbox" value="nostálgica" />🕰️ Nostálgica</label>
           </div>
         </div>
-        <button class="btn-primary" id="btn-manual" style="width:100%;justify-content:center;padding:9px">
-          <i class="ti ti-eye"></i> Ver versículos
-        </button>
-        <div id="result-manual" class="search-result"></div>
+        <div class="full">
+          <label for="sRef">Referência de música ou artista <small>(opcional)</small></label>
+          <input id="sRef" type="text" placeholder="Ex.: algo no estilo de Marília Mendonça" />
+          <div class="hint">Usamos só como inspiração de estilo, sem copiar nenhuma obra.</div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section id="secFotos" class="hidden">
+      <h2>6. Fotos para o vídeo</h2>
+      <p class="sub">Envie de 3 a 12 fotos, de preferência na ordem em que devem aparecer. Escolha fotos nítidas e sem filtro.</p>
+      <div class="drop" id="drop">📷 Toque para escolher as fotos<br><small>JPG, PNG ou WebP, até 8 MB cada</small></div>
+      <input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" multiple hidden />
+      <div class="thumbs" id="thumbs"></div>
+      <div class="hint" id="fotoCount">Nenhuma foto enviada.</div>
+    </section>
+
+    <section>
+      <div class="resumo"><span id="resPkg"></span><b id="resPreco"></b></div>
+      <div class="err" id="err"></div>
+      <label class="check" style="margin-bottom:14px">
+        <input type="checkbox" id="aceite" />
+        <span>Autorizo o uso dos dados e fotos informados apenas para criar esta música/vídeo e entregá-los a mim. Confirmo que tenho autorização para usar as imagens enviadas.</span>
+      </label>
+      <div class="hp"><label>Deixe vazio<input type="text" id="site" tabindex="-1" autocomplete="off" /></label></div>
+      <button type="submit" class="btn" id="btn">Enviar pedido e receber a amostra</button>
+      <div class="hint" style="text-align:center;margin-top:10px">Sem pagamento agora. Você ouve a amostra no WhatsApp primeiro.</div>
+      <div class="hint" style="text-align:center;margin-top:6px"><a href="privacidade.html" style="color:inherit">Política de Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de Serviço</a></div>
+    </section>
+
+  </form>
   </div>
 
-  <!-- CARD BUSCA POR TEMA OU PALAVRA -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-tema" onclick="toggleTema()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#b04a2a,#d9774a)">
-        <i class="ti ti-bulb"></i>
-      </div>
-      <div>
-        <div class="dev-title">Busca por tema ou palavra</div>
-        <div class="dev-subtitle">Divórcio, perdão, esperança… onde a Bíblia fala sobre isso</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-tema">
-      <div class="tm-intro">Digite um <strong>assunto</strong> (ex.: <em>divórcio</em>, <em>medo</em>, <em>amor ao próximo</em>) ou uma <strong>palavra</strong>. O app mostra as passagens-chave do tema e todos os versículos em que a palavra aparece, com livro, capítulo e versículo.</div>
-      <div class="smart-row">
-        <input id="inp-tema" list="tema-datalist" placeholder="Ex.: divórcio, perdão, esperança, não temas…" autocomplete="off" spellcheck="false" enterkeyhint="search"/>
-        <button class="btn-primary" id="btn-tema"><i class="ti ti-search"></i> Buscar</button>
-      </div>
-      <datalist id="tema-datalist"></datalist>
-      <div class="examples" id="tema-sugestoes"></div>
-      <div class="section-toggle" id="toggle-temas-lista" onclick="toggleTemasLista()" style="margin-top:6px">
-        <i class="ti ti-chevron-right"></i>
-        <span>Explorar todos os temas</span>
-      </div>
-      <div class="manual-form" id="temas-lista"></div>
-      <div id="result-tema" class="search-result"></div>
-    </div>
+  <div class="done" id="done">
+    <div class="big">🎉</div>
+    <h1>Pedido recebido!</h1>
+    <p style="color:var(--mut)">Seu número do pedido:</p>
+    <h2 id="pedidoId" style="margin:0;color:var(--acc)"></h2>
+    <a id="btnWhats" class="whats" href="#" target="_blank" rel="noopener">💬 Receber minha amostra no WhatsApp</a>
+    <p style="color:var(--mut);font-size:14px;margin:8px 0 0">Toque no botão e envie a mensagem que já vem pronta: é por essa conversa que a amostra e a música completa chegam.</p>
+    <ol>
+      <li>Toque no botão acima e envie a mensagem no WhatsApp.</li>
+      <li>Em poucos minutos a <b>amostra</b> chega nessa conversa.</li>
+      <li>Gostou? Pague por Pix pelo link que vai junto com a amostra.</li>
+      <li>Pagou, recebeu: a música completa chega sozinha no mesmo WhatsApp.</li>
+    </ol>
   </div>
 
-  <!-- CARD LITURGIA DIÁRIA -->
-  <div class="card" style="margin-top:0" id="card-liturgia">
-    <div class="dev-header" id="toggle-liturgia" onclick="toggleLiturgia()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#854f0b,#c07820)">
-        <i class="ti ti-candle"></i>
-      </div>
-      <div>
-        <div class="dev-title">Liturgia Diária</div>
-        <div class="dev-subtitle" id="lit-subtitle-header">Leituras da Santa Missa</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-liturgia">
-      <div class="lit-nav">
-        <button onclick="litNavDia(-1)" title="Dia anterior"><i class="ti ti-chevron-left"></i></button>
-        <div class="lit-date-lbl" id="lit-date-lbl">—</div>
-        <button onclick="litNavDia(+1)" title="Próximo dia"><i class="ti ti-chevron-right"></i></button>
-      </div>
-      <input type="date" id="lit-date-inp" class="lit-date-inp" onchange="litCarregarData(this.value)"/>
-      <div id="lit-content">
-        <div class="lit-loading"><i class="ti ti-loader"></i> Carregando...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CARD ORAÇÕES -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-oracoes" onclick="toggleOracoes()">
-      <div class="dev-icon"><i class="ti ti-cross"></i></div>
-      <div>
-        <div class="dev-title">Orações</div>
-        <div class="dev-subtitle">Orações diárias do cristão</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-oracoes">
-      <div id="list-oracoes"><div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;padding:6px 0">Carregando...</div></div>
-    </div>
-  </div>
-
-  <!-- CARD SANTÍSSIMO SACRAMENTO -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-santissimo" onclick="toggleSantissimo()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#a67c00,#e0b030)"><i class="ti ti-sun"></i></div>
-      <div>
-        <div class="dev-title">Santíssimo Sacramento</div>
-        <div class="dev-subtitle">Orações de adoração eucarística</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-santissimo">
-      <div id="list-santissimo"><div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;padding:6px 0">Carregando...</div></div>
-    </div>
-  </div>
-
-  <!-- CARD ROSÁRIO -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-rosario" onclick="toggleRosario()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#a32d2d,#c94040)"><i class="ti ti-heart"></i></div>
-      <div>
-        <div class="dev-title">Rosário</div>
-        <div class="dev-subtitle">Santo Rosário e mistérios</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-rosario">
-      <div id="list-rosario"><div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;padding:6px 0">Carregando...</div></div>
-    </div>
-  </div>
-
-  <!-- CARD TERÇOS -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-tercos" onclick="toggleTercos()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#0f6e56,#1a9a78)"><i class="ti ti-rosette"></i></div>
-      <div>
-        <div class="dev-title">Terços e Coroas</div>
-        <div class="dev-subtitle">Terços e devoções católicas</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-tercos">
-      <div id="list-tercos"><div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif;padding:6px 0">Carregando...</div></div>
-    </div>
-  </div>
-
-  <!-- CARD HINÁRIO -->
-  <div class="card" style="margin-top:0">
-    <div class="dev-header" id="toggle-hinario" onclick="toggleHinario()">
-      <div class="dev-icon" style="background:linear-gradient(135deg,#0a3a5c,#1a6a9a)">
-        <i class="ti ti-music"></i>
-      </div>
-      <div>
-        <div class="dev-title">Hinário</div>
-        <div class="dev-subtitle" id="hin-subtitle">Cantos litúrgicos com cifra</div>
-      </div>
-      <i class="ti ti-chevron-right dev-chevron"></i>
-    </div>
-    <div class="dev-panel" id="panel-hinario">
-      <!-- Filtros fixos — não são recriados a cada render -->
-      <div class="hin-busca">
-        <input id="hin-inp-busca" placeholder="Buscar por título, tema ou repertório…" oninput="renderHinLista(hinCantos)"/>
-      </div>
-      <div class="hin-filtros">
-        <select id="hin-sel-repertorio" onchange="renderHinLista(hinCantos)">
-          <option value="">Todos os repertórios</option>
-          <option value="livro">Livro de Cantos</option>
-          <option value="partes">Partes Fixas da Missa</option>
-          <option value="tempos">Tempos Litúrgicos</option>
-          <option value="solenidades">Solenidades e Festas</option>
-        </select>
-        <select id="hin-sel-momento" onchange="renderHinLista(hinCantos)">
-          <option value="">Momento da Missa</option>
-          <option value="entrada">Entrada</option>
-          <option value="perdao">Perdão</option>
-          <option value="gloria">Glória</option>
-          <option value="aclamacao">Aclamação</option>
-          <option value="ofertorio">Ofertório</option>
-          <option value="santo">Santo</option>
-          <option value="paz">Paz</option>
-          <option value="cordeiro">Cordeiro de Deus</option>
-          <option value="comunhao">Comunhão</option>
-          <option value="acao_gracas">Ação de Graças</option>
-          <option value="final">Final</option>
-          <option value="mariano">Mariano</option>
-          <option value="adoracao">Louvor e Adoração</option>
-          <option value="amem">Amém</option>
-          <option value="pai_nosso">Pai Nosso</option>
-        </select>
-        <select id="hin-sel-tempo" onchange="renderHinLista(hinCantos)">
-          <option value="">Tempo litúrgico</option>
-          <option value="advento">Advento</option>
-          <option value="natal">Natal</option>
-          <option value="quaresma">Quaresma</option>
-          <option value="pascoa">Páscoa</option>
-          <option value="tempo_comum">Tempo Comum</option>
-          <option value="todos">Todos os tempos</option>
-        </select>
-      </div>
-      <!-- Área de resultados — só essa parte é recriada -->
-      <div id="hin-area">
-        <div class="hin-loading"><i class="ti ti-loader"></i> Carregando...</div>
-      </div>
-    </div>
-  </div>
-
-  <div id="result-area"></div>
-
-</div></div>
+</div>
 
 <script>
-(function(){
-  const BASE="https://mpjlxsywadwbjmjkzsbq.supabase.co";
-  const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1wamx4c3l3YWR3Ymptamt6c2JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE2OTM2OTM5NzcsImV4cCI6MjAwOTI2OTk3N30.-vgnzyYGwmPuS74A-ZjGA4QhM7vGvSGpN-4237pF3vo";
-  const LIT_API="https://liturgia.up.railway.app/v2";
-  let livrosAT=[],livrosNT=[],livrosTodos=[],livroSel=null;
-  const $=id=>document.getElementById(id);
-
-  function api(table,qs){
-    return fetch(`${BASE}/rest/v1/${table}?${qs}&apikey=${KEY}`)
-      .then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()});
-  }
-
-  const ABBREV_MAP = {
-    'gn':'Gn','gen':'Gn','genesis':'Gn','geneses':'Gn','gênesis':'Gn',
-    'ex':'Ex','exo':'Ex','exodo':'Ex','êxodo':'Ex','exodus':'Ex',
-    'lv':'Lv','lev':'Lv','levitico':'Lv','levítico':'Lv',
-    'nm':'Nm','num':'Nm','numeros':'Nm','números':'Nm',
-    'dt':'Dt','deu':'Dt','deut':'Dt','deuteronomio':'Dt','deuteronômio':'Dt',
-    'js':'Js','jos':'Js','josue':'Js','josué':'Js',
-    'jz':'Jz','jui':'Jz','juizes':'Jz','juízes':'Jz','jg':'Jz',
-    'rt':'Rt','rut':'Rt','rute':'Rt',
-    '1sm':'1Sm','1sam':'1Sm','1samuel':'1Sm',
-    '2sm':'2Sm','2sam':'2Sm','2samuel':'2Sm',
-    '1rs':'1Rs','1rei':'1Rs','1reis':'1Rs','1rg':'1Rs',
-    '2rs':'2Rs','2rei':'2Rs','2reis':'2Rs','2rg':'2Rs',
-    '1cr':'1Cr','1cro':'1Cr','1cronicas':'1Cr','1crônicas':'1Cr',
-    '2cr':'2Cr','2cro':'2Cr','2cronicas':'2Cr','2crônicas':'2Cr',
-    'ed':'Ed','esd':'Ed','esdras':'Ed',
-    'ne':'Ne','nee':'Ne','neemias':'Ne',
-    'tb':'Tb','tob':'Tb','tobias':'Tb',
-    'jt':'Jt','jud':'Jt','judite':'Jt',
-    'est':'Est','ester':'Est',
-    '1mc':'1Mc','1macabeus':'1Mc',
-    '2mc':'2Mc','2macabeus':'2Mc',
-    'jb':'Jb','job':'Jb',
-    'sl':'Sl','sal':'Sl','salmo':'Sl','salmos':'Sl','ps':'Sl','psalm':'Sl',
-    'pr':'Pr','pv':'Pr','proverbios':'Pr','provérbios':'Pr',
-    'ecl':'Ecl','qo':'Ecl','eclesiastes':'Ecl',
-    'ct':'Ct','cantico':'Ct','cântico':'Ct',
-    'sb':'Sb','sab':'Sb','sabedoria':'Sb',
-    'eclo':'Eclo','si':'Eclo','eclesiastico':'Eclo','eclesiástico':'Eclo','siracida':'Eclo','sir':'Eclo',
-    'is':'Is','isa':'Is','isaias':'Is','isaías':'Is',
-    'jr':'Jr','jer':'Jr','jeremias':'Jr',
-    'lm':'Lm','lam':'Lm','lamentacoes':'Lm','lamentações':'Lm',
-    'br':'Br','bar':'Br','baruc':'Br',
-    'ez':'Ez','eze':'Ez','ezequiel':'Ez',
-    'dn':'Dn','dan':'Dn','daniel':'Dn',
-    'os':'Os','ose':'Os','oseias':'Os','oséias':'Os',
-    'jl':'Jl','joel':'Jl',
-    'am':'Am','amos':'Am','amós':'Am',
-    'ab':'Ab','abd':'Ab','abdias':'Ab','ob':'Ab',
-    'jn':'Jn','jon':'Jn','jonas':'Jn',
-    'mq':'Mq','mic':'Mq','miqueias':'Mq',
-    'na':'Na','nah':'Na','naum':'Na',
-    'hab':'Hab','habacuc':'Hab',
-    'sf':'Sf','sof':'Sf','sofonias':'Sf',
-    'ag':'Ag','ageu':'Ag',
-    'zc':'Zc','zac':'Zc','zacarias':'Zc',
-    'ml':'Ml','mal':'Ml','malaquias':'Ml',
-    'mt':'Mt','mat':'Mt','mateus':'Mt',
-    'mc':'Mc','mar':'Mc','marcos':'Mc',
-    'lc':'Lc','luc':'Lc','lucas':'Lc',
-    'jo':'Jo','joh':'Jo','joao':'Jo','joão':'Jo',
-    'at':'At','atos':'At',
-    'rm':'Rm','rom':'Rm','romanos':'Rm',
-    '1cor':'1Cor','1co':'1Cor','1corintios':'1Cor','1coríntios':'1Cor',
-    '2cor':'2Cor','2co':'2Cor','2corintios':'2Cor','2coríntios':'2Cor',
-    'gl':'Gl','gal':'Gl','galatas':'Gl','gálatas':'Gl',
-    'ef':'Ef','efe':'Ef','efesios':'Ef','efésios':'Ef',
-    'fl':'Fl','fil':'Fl','filipenses':'Fl',
-    'cl':'Cl','col':'Cl','colossenses':'Cl',
-    '1ts':'1Ts','1tes':'1Ts','1tessalonicenses':'1Ts',
-    '2ts':'2Ts','2tes':'2Ts','2tessalonicenses':'2Ts',
-    '1tm':'1Tm','1ti':'1Tm','1timoteo':'1Tm','1timóteo':'1Tm',
-    '2tm':'2Tm','2ti':'2Tm','2timoteo':'2Tm','2timóteo':'2Tm',
-    'tt':'Tt','tit':'Tt','tito':'Tt',
-    'fm':'Fm','flm':'Fm','filemon':'Fm','filêmon':'Fm',
-    'hb':'Hb','heb':'Hb','hebreus':'Hb',
-    'tg':'Tg','jas':'Tg','tiago':'Tg',
-    '1pd':'1Pd','1pe':'1Pd','1pedro':'1Pd',
-    '2pd':'2Pd','2pe':'2Pd','2pedro':'2Pd',
-    '1jo':'1Jo','1jao':'1Jo','1joão':'1Jo',
-    '2jo':'2Jo','2jao':'2Jo','2joão':'2Jo',
-    '3jo':'3Jo','3jao':'3Jo','3joão':'3Jo',
-    'jd':'Jd','judas':'Jd',
-    'ap':'Ap','apo':'Ap','apocalipse':'Ap',
+  // ===== CONFIG =====
+  const CFG = {
+    supa: 'https://mpjlxsywadwbjmjkzsbq.supabase.co',
+    key:  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1wamx4c3l3YWR3Ymptamt6c2JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE2OTM2OTM5NzcsImV4cCI6MjAwOTI2OTk3N30.-vgnzyYGwmPuS74A-ZjGA4QhM7vGvSGpN-4237pF3vo',
+    webhook: 'https://n8n-n8n-start.ndjgby.easypanel.host/webhook/vv-pedido',
+    bucket: 'vv_fotos',
+    precos: { musica: 19.90, musica_video: 34.90 },
+    videoAtivo: false,
+    whatsapp: '5514998209833', // WhatsApp do Verso & Voz (canal da Datafy com o agente VV_04)
+    minFotos: 3, maxFotos: 12, maxMB: 8
   };
+  const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const $ = id => document.getElementById(id);
+  let fotos = []; // {url, id, loading}
 
-  function norm(s){
-    return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'');
+  function pacote(){ return document.querySelector('input[name=pacote]:checked').value; }
+
+  function refreshPacote(){
+    const p = pacote();
+    $('pkgMusica').classList.toggle('sel', p==='musica');
+    $('pkgVideo').classList.toggle('sel', p==='musica_video');
+    $('secFotos').classList.toggle('hidden', p!=='musica_video');
+    $('resPkg').textContent = p==='musica' ? 'Só a música' : 'Música + vídeo';
+    $('resPreco').textContent = brl(CFG.precos[p]);
+  }
+  if (CFG.videoAtivo) {
+    $('pkgVideo').classList.remove('hidden');
+  } else {
+    $('tituloPacote').textContent = '1. Sua música';
+    document.querySelector('.pkgs').style.gridTemplateColumns = '1fr';
+  }
+  document.querySelectorAll('[data-preco]').forEach(e => e.textContent = brl(CFG.precos[e.dataset.preco]));
+  document.querySelectorAll('input[name=pacote]').forEach(r => r.addEventListener('change', refreshPacote));
+  document.querySelectorAll('#climas .chip').forEach(c => {
+    c.addEventListener('change', () => c.classList.toggle('sel', c.querySelector('input').checked));
+  });
+  refreshPacote();
+
+  // ===== FOTOS =====
+  $('drop').onclick = () => $('fileIn').click();
+  $('fileIn').onchange = e => { uploadFotos([...e.target.files]); e.target.value=''; };
+
+  function renderFotos(){
+    $('thumbs').innerHTML = '';
+    fotos.forEach((f,i) => {
+      const d = document.createElement('div'); d.className='th';
+      d.innerHTML = '<img alt="">' + (f.loading ? '<div class="ld">Enviando…</div>' : '<button type="button" aria-label="Remover">✕</button>');
+      d.querySelector('img').src = f.url || f.preview;
+      const b = d.querySelector('button'); if (b) b.onclick = () => { fotos.splice(i,1); renderFotos(); };
+      $('thumbs').appendChild(d);
+    });
+    const ok = fotos.filter(f=>!f.loading).length;
+    $('fotoCount').textContent = ok ? ok + ' foto(s) enviada(s) (mínimo ' + CFG.minFotos + ', máximo ' + CFG.maxFotos + ').' : 'Nenhuma foto enviada.';
   }
 
-  function findLivro(bookKey){
-    const canonical=ABBREV_MAP[bookKey]||ABBREV_MAP[norm(bookKey)];
-    if(canonical){
-      let found=livrosTodos.find(l=>l.abbrev===canonical);
-      if(found) return found;
-      found=livrosTodos.find(l=>(l.abbrev||'').toLowerCase()===canonical.toLowerCase());
-      if(found) return found;
+  async function uploadFotos(files){
+    for (const file of files){
+      if (fotos.length >= CFG.maxFotos) { showErr('Máximo de ' + CFG.maxFotos + ' fotos.'); break; }
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { showErr('Formato não aceito: ' + file.name); continue; }
+      if (file.size > CFG.maxMB*1024*1024) { showErr(file.name + ' passa de ' + CFG.maxMB + ' MB.'); continue; }
+      const item = { loading:true, preview: URL.createObjectURL(file) };
+      fotos.push(item); renderFotos();
+      try {
+        const ext  = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'') || 'jpg';
+        const nome = 'vv_' + Date.now() + '_' + Math.random().toString(36).slice(2) + '.' + ext;
+        const res = await fetch(CFG.supa + '/storage/v1/object/' + CFG.bucket + '/' + nome, {
+          method:'POST', headers:{ 'Authorization':'Bearer ' + CFG.key, 'Content-Type': file.type }, body:file });
+        if (!res.ok) throw new Error(res.status);
+        item.url = CFG.supa + '/storage/v1/object/public/' + CFG.bucket + '/' + nome;
+        item.loading = false;
+      } catch(e){
+        fotos.splice(fotos.indexOf(item),1);
+        showErr('Não foi possível enviar ' + file.name + '. Tente novamente.');
+      }
+      renderFotos();
     }
-    const bk=norm(bookKey);
-    return livrosTodos.find(l=>
-      norm(l.abbrev)===bk||norm(l.nome)===bk||
-      norm(l.nome).startsWith(bk)||norm(l.abbrev).startsWith(bk)
-    )||null;
   }
 
-  function getLivroTabela(livro){
-    return livrosAT.some(l=>l.id_livro===livro.id_livro)
-      ?'versiculos_AntigoTestamento':'versiculos_NovoTestamento';
-  }
+  // ===== ENVIO =====
+  function showErr(msg){ const e=$('err'); e.textContent=msg; e.style.display='block'; e.scrollIntoView({block:'center',behavior:'smooth'}); }
+  function clearErr(){ $('err').style.display='none'; }
 
-  function detectTipoLiturgia(input){
-    if(/1[aª]?\s*leitura/i.test(input)) return 'Primeira Leitura';
-    if(/2[aª]?\s*leitura/i.test(input)) return 'Segunda Leitura';
-    if(/evangelho/i.test(input)) return 'Evangelho';
-    if(/salmo\s+resp/i.test(input)) return 'Salmo Responsorial';
+  function normTel(v){
+    let d = v.replace(/\D/g,'');
+    if (d.startsWith('55') && d.length >= 12) return d;
+    if (d.length === 10 || d.length === 11) return '55' + d;
     return null;
   }
 
-  function normalizeInput(s){
-    return s.replace(/\s*:\s*/g,',').replace(/\s*,\s*/g,',')
-      .replace(/\s*-\s*/g,'-').replace(/\s*\.\s*/g,'.')
-      .replace(/\s*;\s*/g,';').trim();
+  function montarDescricao(p){
+    const l = [];
+    l.push('Crie uma música de ' + p.homenageado.ocasiao.toLowerCase() + ' para ' + p.homenageado.nome +
+           (p.homenageado.apelido ? ' (apelido: ' + p.homenageado.apelido + ')' : '') +
+           ', que é ' + p.homenageado.relacao + ' de ' + p.cliente.nome + '.');
+    if (p.homenageado.idade) l.push('Idade que vai fazer: ' + p.homenageado.idade + '.');
+    if (p.historia.quem) l.push('Como ela(e) é: ' + p.historia.quem);
+    l.push('Memórias e momentos marcantes: ' + p.historia.memorias);
+    if (p.historia.frases) l.push('Frases/palavras que devem aparecer: ' + p.historia.frases);
+    if (p.historia.mensagem) l.push('Mensagem final: ' + p.historia.mensagem);
+    if (p.historia.evitar) l.push('Evitar: ' + p.historia.evitar);
+    l.push('Estilo: ' + p.estilo.estilo + (p.estilo.climas.length ? ', clima ' + p.estilo.climas.join('/') : '') +
+           (p.estilo.voz !== 'Sem preferência' ? ', ' + p.estilo.voz.toLowerCase() : '') + '.');
+    if (p.estilo.referencia) l.push('Inspiração de estilo (sem copiar): ' + p.estilo.referencia + '.');
+    return l.join('\n');
   }
 
-  function parseInput(raw){
-    const tipo=detectTipoLiturgia(raw);
-    let input=raw.replace(/.*?leitura\s*:\s*/i,'').replace(/evangelho\s*:\s*/i,'').trim();
-    input=normalizeInput(input);
-    const partes=input.split(';').map(s=>s.trim()).filter(Boolean);
-    const refs=[];
-    let ultimoLivro=null;
-    for(const p of partes){
-      const r=parseSingleRef(p,tipo,ultimoLivro);
-      if(r){if(r.livro)ultimoLivro=r.livro;refs.push(r);}
-    }
-    return refs;
-  }
+  $('f').addEventListener('submit', async ev => {
+    ev.preventDefault(); clearErr();
+    if ($('site').value) return; // honeypot
 
-  function parseSingleRef(str,tipo,livroHerdado){
-    str=normalizeInput(str);
-    const bookMatch=str.match(/^([1-3]?\s*[A-Za-zÀ-úà-ú]+\.?)\s*(.*)$/);
-    let livro,rest;
-    if(bookMatch){
-      const bookRaw=bookMatch[1].replace(/\s+/g,'').replace(/\.$/,'');
-      const candidato=findLivro(bookRaw);
-      if(candidato){livro=candidato;rest=bookMatch[2].trim();}
-      else if(livroHerdado){livro=livroHerdado;rest=str;}
-      else return{error:`Livro "${bookRaw}" não encontrado`,tipo};
-    } else if(livroHerdado){livro=livroHerdado;rest=str;}
-    else return null;
-    if(!rest)return{livro,tipo,segments:[{chapter:null,from:null,to:null}]};
-    const cross=rest.match(/^(\d+),(\d+[a-c]?)-(\d+),(\d+[a-c]?)$/);
-    if(cross){
-      const c1=parseInt(cross[1]),v1=parseInt(cross[2]);
-      const c2=parseInt(cross[3]),v2=parseInt(cross[4]);
-      const segs=[];
-      for(let c=c1;c<=c2;c++){
-        if(c===c1)segs.push({chapter:c,from:v1,to:9999});
-        else if(c===c2)segs.push({chapter:c,from:1,to:v2});
-        else segs.push({chapter:c,from:1,to:9999});
-      }
-      return{livro,tipo,segments:segs,crossChapter:true};
-    }
-    const capMatch=rest.match(/^(\d+)(?:,(.+))?$/);
-    if(!capMatch)return null;
-    const chapter=parseInt(capMatch[1]);
-    const versePart=capMatch[2];
-    if(!versePart)return{livro,tipo,segments:[{chapter,from:null,to:null}]};
-    const segments=[];
-    const dotParts=versePart.split('.');
-    for(const part of dotParts){
-      if(!part)continue;
-      const m=part.match(/^(\d+)([a-c]?)(ss?)?(?:-(\d+)([a-c]?))?$/);
-      if(!m)continue;
-      const fromV=parseInt(m[1]);
-      const fromPart=m[2]||null;
-      const seq=m[3]||null;
-      const toVRaw=m[4];
-      const toPart=m[5]||null;
-      let toV;
-      if(seq==='ss')toV=9999;
-      else if(seq==='s')toV=fromV+1;
-      else if(toVRaw)toV=parseInt(toVRaw);
-      else toV=fromV;
-      segments.push({chapter,from:fromV,to:toV,fromPart,toPart});
-    }
-    return{livro,tipo,segments};
-  }
+    const v = id => $(id).value.trim();
+    const req = [['cNome','seu nome'],['cTel','seu WhatsApp'],['hNome','o nome da pessoa homenageada'],
+                 ['hRel','quem é a pessoa para você'],['hOcasiao','a ocasião'],['hMem','as memórias e momentos marcantes'],
+                 ['sEstilo','o estilo musical']];
+    for (const [id,n] of req) if (!v(id)) { $(id).focus(); return showErr('Preencha ' + n + '.'); }
 
-  async function querySegment(livro,seg){
-    const tabela=getLivroTabela(livro);
-    let qs=`id_livro=eq.${livro.id_livro}&order=capitulo,versiculo&select=capitulo,versiculo,texto`;
-    if(seg.chapter===null){qs+=`&limit=200`;}
-    else{
-      qs+=`&capitulo=eq.${seg.chapter}`;
-      if(seg.from!==null){
-        qs+=`&versiculo=gte.${seg.from}`;
-        if(seg.to!==null&&seg.to!==9999)qs+=`&versiculo=lte.${seg.to}`;
-      }
-    }
-    return api(tabela,qs);
-  }
+    const tel = normTel(v('cTel'));
+    if (!tel) { $('cTel').focus(); return showErr('WhatsApp inválido. Use DDD + número, ex.: (14) 99999-9999.'); }
 
-  async function fetchRef(ref){
-    if(ref.error)return{ref,data:[],error:ref.error};
-    try{
-      const promises=ref.segments.map(seg=>querySegment(ref.livro,seg));
-      const results=await Promise.all(promises);
-      const seen=new Set();const data=[];
-      for(const r of results){
-        if(!Array.isArray(r))continue;
-        for(const v of r){
-          const k=`${v.capitulo}:${v.versiculo}`;
-          if(!seen.has(k)){seen.add(k);data.push(v);}
-        }
-      }
-      data.sort((a,b)=>a.capitulo!==b.capitulo?a.capitulo-b.capitulo:a.versiculo-b.versiculo);
-      return{ref,data};
-    }catch(e){return{ref,data:[],error:e.message};}
-  }
+    const p = pacote();
+    const fotosOk = fotos.filter(f => !f.loading && f.url).map(f => f.url);
+    if (fotos.some(f=>f.loading)) return showErr('Aguarde o envio das fotos terminar.');
+    if (p==='musica_video' && fotosOk.length < CFG.minFotos) return showErr('Para o vídeo, envie pelo menos ' + CFG.minFotos + ' fotos.');
+    if (!$('aceite').checked) return showErr('Marque a autorização para continuar.');
 
-  function previewParse(input){
-    if(!input.trim()){$('parse-preview').textContent='';return;}
-    try{
-      const refs=parseInput(input);
-      if(!refs.length){$('parse-preview').textContent='';return;}
-      const parts=refs.map(r=>{
-        if(r.error)return`⚠ ${r.error}`;
-        const segs=r.segments.map(s=>{
-          if(!s.chapter)return'capítulo completo';
-          if(!s.from)return`cap.${s.chapter}`;
-          if(s.from===s.to)return`${s.chapter}:${s.from}`;
-          if(s.to===9999)return`${s.chapter}:${s.from} em diante`;
-          return`${s.chapter}:${s.from}–${s.to}`;
-        }).join(', ');
-        const tipo=r.tipo?`[${r.tipo}] `:'';
-        return`${tipo}${r.livro.nome} — ${segs}`;
-      });
-      $('parse-preview').textContent='→ '+parts.join(' | ');
-    }catch(e){$('parse-preview').textContent='';}
-  }
-
-  function renderLabel(ref){
-    const segs=ref.segments;
-    if(!segs.length)return'';
-    if(!segs[0].chapter)return'Livro completo';
-    if(!segs[0].from)return`Cap.${[...new Set(segs.map(s=>s.chapter))].join(',')}`;
-    const byChap={};
-    segs.forEach(s=>{(byChap[s.chapter]=byChap[s.chapter]||[]).push(s);});
-    const caps=Object.keys(byChap).map(Number).sort((a,b)=>a-b);
-    const formatV=s=>{
-      const fp=s.fromPart||'';const tp=s.toPart||'';
-      if(s.from===s.to&&!tp)return`${s.from}${fp}`;
-      const toStr=s.to===9999?'fim':`${s.to}${tp}`;
-      return`${s.from}${fp}-${toStr}`;
+    const payload = {
+      pacote: p, preco: CFG.precos[p],
+      cliente: { nome: v('cNome'), telefone: tel },
+      homenageado: { nome: v('hNome'), apelido: v('hApelido'), relacao: v('hRel'), ocasiao: v('hOcasiao'),
+                     idade: v('hIdade'), data: v('hData') },
+      historia: { quem: v('hQuem'), memorias: v('hMem'), frases: v('hFrases'), mensagem: v('hMsg'), evitar: v('hEvitar') },
+      estilo: { estilo: v('sEstilo'), voz: v('sVoz'), climas: [...document.querySelectorAll('#climas input:checked')].map(i=>i.value),
+                referencia: v('sRef') },
+      fotos: p==='musica_video' ? fotosOk : [],
+      origem: 'versoevoz-site'
     };
-    if(caps.length===1){
-      const cap=caps[0];
-      return`${cap},${byChap[cap].map(formatV).join('.')}`;
+    payload.telefone = tel;
+    payload.nome = payload.cliente.nome;
+    payload.descricao = montarDescricao(payload);
+
+    const btn = $('btn'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const res = await fetch(CFG.webhook, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      let data = {}; try { data = await res.json(); } catch(_){}
+      $('pedidoId').textContent = data.codigo ? '#' + data.codigo : '';
+      $('btnWhats').href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent('Olá! Quero ouvir minha música 🎶 Pedido #' + (data.codigo || ''));
+      $('formArea').classList.add('hidden');
+      $('done').style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    } catch(e){
+      showErr('Não conseguimos enviar o pedido agora. Tente de novo em instantes.');
+      btn.disabled = false; btn.textContent = 'Enviar pedido e receber a amostra';
     }
-    return caps.map(c=>`${c},${byChap[c].map(formatV).join('.')}`).join('; ');
-  }
-
-  function badgeLivro(livro){
-    const isSl=livro.abbrev==='Sl'||norm(livro.nome)==='salmos';
-    const isAT=livrosAT.some(l=>l.id_livro===livro.id_livro);
-    if(isSl)return`<span class="badge badge-sl">Salmos</span>`;
-    return isAT
-      ?`<span class="badge badge-at">Antigo Testamento</span>`
-      :`<span class="badge badge-nt">Novo Testamento</span>`;
-  }
-
-  function renderResults(results,target){
-    if(!results.length){showMsg('error','Nenhuma referência reconhecida.',target);return;}
-    let html='';
-    const grupos=[];
-    results.forEach(res=>{
-      const ultimo=grupos[grupos.length-1];
-      if(ultimo&&res.ref.livro&&ultimo[0].ref.livro&&
-         ultimo[0].ref.livro.id_livro===res.ref.livro.id_livro){ultimo.push(res);}
-      else grupos.push([res]);
-    });
-    grupos.forEach(grupo=>{
-      const primeiraRef=grupo[0].ref;
-      const temErro=grupo.every(r=>r.error&&!r.data.length);
-      if(temErro){
-        html+=`<div class="card"><div style="color:var(--danger);font-family:system-ui,sans-serif;font-size:14px"><i class="ti ti-alert-circle"></i> ${grupo[0].error}</div></div>`;
-        return;
-      }
-      const badge=badgeLivro(primeiraRef.livro);
-      const tipo=primeiraRef.tipo?`<span class="badge badge-lit">${primeiraRef.tipo}</span>`:'';
-      const autorGrupo=primeiraRef.livro.autor||primeiraRef.livro.grupo
-        ?`<span><i class="ti ti-user" style="font-size:11px;vertical-align:-1px"></i> ${primeiraRef.livro.autor||''} ${primeiraRef.livro.grupo?'· '+primeiraRef.livro.grupo:''}</span>`:'';
-      const labelCombinado=grupo.map(r=>renderLabel(r.ref)).join('; ');
-      const seen=new Set();const todosVersos=[];
-      grupo.forEach(r=>{(r.data||[]).forEach(v=>{
-        const k=`${v.capitulo}:${v.versiculo}`;
-        if(!seen.has(k)){seen.add(k);todosVersos.push(v);}
-      });});
-      todosVersos.sort((a,b)=>a.capitulo!==b.capitulo?a.capitulo-b.capitulo:a.versiculo-b.versiculo);
-      const caps=[...new Set(todosVersos.map(v=>v.capitulo))];
-      const multiCap=caps.length>1;
-      const versesHtml=todosVersos.length
-        ?`<div class="verses">${todosVersos.map((v,i)=>{
-            const capLabel=multiCap&&(i===0||todosVersos[i-1].capitulo!==v.capitulo)
-              ?`<span class="verse-part" style="margin-right:4px;font-size:11px">[${v.capitulo}]</span>`:'';
-            return`<span>${capLabel}<sup>${v.versiculo}</sup>${v.texto} </span>`;
-          }).join('')}</div>`
-        :`<p style="color:var(--text3);font-size:14px;font-family:system-ui,sans-serif">Nenhum versículo encontrado.</p>`;
-      html+=`<div class="card ${grupos.length>1?'multi-ref':''}">
-        <div class="ref-header">
-          <i class="ti ti-book-2" style="font-size:20px;color:var(--info);margin-top:2px"></i>
-          <div style="flex:1">
-            <div class="ref-title">${primeiraRef.livro.nome} ${labelCombinado}</div>
-            <div class="ref-meta">${badge}${tipo}${autorGrupo}</div>
-          </div>
-        </div>
-        ${versesHtml}
-      </div>`;
-    });
-    target.innerHTML=html;
-    revealResult(target);
-  }
-
-  function revealResult(el){
-    const r=el.getBoundingClientRect();
-    if(r.top<0||r.top>window.innerHeight-120)el.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-
-  async function doSearch(input,target){
-    if(!input)return;
-    target.innerHTML=`<div class="msg loading"><i class="ti ti-loader"></i>Buscando...</div>`;
-    const refs=parseInput(input);
-    if(!refs.length){showMsg('error','Referência não reconhecida. Tente: Jo 3,16 ou Mt 5,1-12',target);return;}
-    const results=await Promise.all(refs.map(fetchRef));
-    renderResults(results,target);
-  }
-
-  function doSmartSearch(){
-    return doSearch($('inp-smart').value.trim(),$('result-smart'));
-  }
-
-  window.fillSmart=function(v){
-    $('inp-smart').value=v;previewParse(v);doSmartSearch();
-  };
-
-  $('inp-smart').addEventListener('keydown',e=>{if(e.key==='Enter')doSmartSearch()});
-  $('inp-smart').addEventListener('input',()=>previewParse($('inp-smart').value));
-  $('btn-smart').addEventListener('click',doSmartSearch);
-
-  // Toggle busca por referência
-  let buscaAberta=false;
-  window.toggleBusca=function(){
-    const panel=$('panel-busca'),toggle=$('toggle-busca');
-    buscaAberta=!buscaAberta;
-    panel.classList.toggle('open',buscaAberta);
-    toggle.classList.toggle('open',buscaAberta);
-  };
-
-  window.toggleManual=function(){
-    const form=$('manual-form'),toggle=$('toggle-manual');
-    form.classList.toggle('open');toggle.classList.toggle('open');
-  };
-
-  // ── BUSCA POR TEMA OU PALAVRA ────────────────────────────────
-  // Os temas vêm do Supabase (biblia_temas / biblia_temas_refs). Se o banco não responder,
-  // o app carrega o arquivo temas.js como reserva.
-  let TEMAS=[],tmIndicePromessa=null;
-  const TM_STOP=new Set(['a','o','as','os','de','da','do','das','dos','e','em','na','no','nas','nos','um','uma','ao','aos','que','com','por','para','se','ou','sobre','pela','pelo','mais','como']);
-  const TM_ACC={a:'aàáâãäå',e:'eèéêë',i:'iìíîï',o:'oòóôõö',u:'uùúûü',c:'cç',n:'nñ'};
-  const TM_MAX_LINHAS=3000,TM_PAGINA=1000,TM_LOTE=30;
-  const TM_SUGESTOES=['divorcio','perdao','esperanca','medo','oracao','casamento','misericordia','sofrimento','dinheiro','amor-proximo','confianca','fe'];
-  let tmEstado=null,tmSeq=0,tmAberto=false,tmListaAberta=false;
-
-  function tmSemAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
-  function tmNorm(s){return tmSemAcento(s).replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
-  function tmCap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-  function tmCurto(t){return tmCap(t.alias[0]);}
-  function tmRadical(w){
-    w=tmNorm(w);
-    const suf=['amentos','amento','imentos','imento','adores','adora','ador','acoes','acao','ucoes','ucao','icoes','icao','idades','idade','mente','ismos','ismo','istas','ista','osas','osos','osa','oso','ando','endo','indo','ados','adas','ado','ada','idos','idas','ido','ida','aram','eram','iram','avam','iam','ava','ou','am','em','ar','er','ir','es','os','as','s','a','o','e'];
-    for(const s of suf){if(w.endsWith(s)&&w.length-s.length>=4)return w.slice(0,-s.length);}
-    return w;
-  }
-  // Radical terminado em "=" = palavra inteira com plural opcional (usado para palavras curtas digitadas).
-  // Radical com até 3 letras = palavra inteira. Os demais casam por prefixo (amig → amigo, amigos).
-  function tmExato(s){return s.replace(/ /g,'').length<=3;}
-  // O texto do banco traz hífens suaves (U+00AD) no meio das palavras; os padrões os toleram.
-  function tmPadraoPG(stem){
-    const flex=stem.endsWith('='),s=flex?stem.slice(0,-1):stem;
-    let o='';
-    for(const ch of s){
-      if(ch===' '){o+='[[:space:]]+';continue;}
-      const c=TM_ACC[ch];
-      o+=(c?'['+c+c.toUpperCase()+']':ch)+'\\u00ad?';
-    }
-    return o+(flex?'(s|es)?[[:>:]]':(tmExato(s)?'[[:>:]]':''));
-  }
-  function tmPadraoJS(stem){
-    const flex=stem.endsWith('='),s=flex?stem.slice(0,-1):stem;
-    let o='';
-    for(const ch of s){
-      if(ch===' '){o+='\\s+';continue;}
-      const c=TM_ACC[ch];
-      o+=(c?'['+c+']':(ch==='-'?'\\-':ch))+'\\u00ad?';
-    }
-    return o+(flex?'(?:s|es)?(?![\\p{L}])':(tmExato(s)?'(?![\\p{L}])':'[\\p{L}\\u00ad]*'));
-  }
-  function tmRegexRealce(stems){
-    try{return new RegExp('(?<![\\p{L}])(?:'+stems.map(tmPadraoJS).join('|')+')','giu');}catch(e){return null;}
-  }
-  function tmRealcar(txt,re){
-    txt=String(txt||'');
-    if(!re)return escDev(txt);
-    let out='',ultimo=0,m;
-    re.lastIndex=0;
-    while((m=re.exec(txt))){
-      if(!m[0].length){re.lastIndex++;continue;}
-      out+=escDev(txt.slice(ultimo,m.index))+'<mark class="tm-hl">'+escDev(m[0])+'</mark>';
-      ultimo=m.index+m[0].length;
-    }
-    return out+escDev(txt.slice(ultimo));
-  }
-  function tmSalmoHebr(g){
-    if(g===9)return '9-10';
-    if(g>=10&&g<=112)return String(g+1);
-    if(g===113)return '114-115';
-    if(g===114||g===115)return '116';
-    if(g>=116&&g<=145)return String(g+1);
-    if(g===146||g===147)return '147';
-    return String(g);
-  }
-  function tmCapLabel(livro,cap){return livro.abbrev==='sl'?cap+'('+tmSalmoHebr(+cap)+')':String(cap);}
-  function tmEsperarLivros(){
-    return new Promise(res=>{let n=0;(function chk(){if(livrosTodos.length||n++>60)return res();setTimeout(chk,150);})();});
-  }
-
-  // carrega a lista enxuta de temas (nome, sinônimos, palavras) do Supabase; usa temas.js se falhar
-  function tmCarregarIndice(){
-    if(tmIndicePromessa)return tmIndicePromessa;
-    tmIndicePromessa=(async()=>{
-      try{
-        const rows=await api('biblia_temas','select=id,nome,cat,alias,palavras,rel&order=ordem');
-        if(!Array.isArray(rows)||!rows.length)throw new Error('sem temas');
-        TEMAS=rows.map(t=>({...t,alias:t.alias||[],palavras:t.palavras||[],rel:t.rel||[]}));
-      }catch(e){
-        await new Promise(res=>{const s=document.createElement('script');s.src='temas.js';s.onload=res;s.onerror=res;document.head.appendChild(s);});
-        TEMAS=Array.isArray(window.TEMAS_BIBLIA)?window.TEMAS_BIBLIA:[];
-      }
-      tmMontarIndice();
-    })();
-    return tmIndicePromessa;
-  }
-  // descrição e passagens-chave de um tema, buscadas só quando o tema é pesquisado
-  async function tmDetalhe(t){
-    if(t._det)return t._det;
-    if(t.refs){t._det={desc:t.desc||'',refs:t.refs};return t._det;}
-    const r=await api('biblia_temas','select=descricao,refs:biblia_temas_refs(ref,rotulo,ordem)&id=eq.'+encodeURIComponent(t.id));
-    if(!Array.isArray(r)||!r[0])throw new Error('tema não encontrado');
-    t._det={desc:r[0].descricao||'',refs:(r[0].refs||[]).slice().sort((a,b)=>a.ordem-b.ordem).map(x=>[x.ref,x.rotulo])};
-    return t._det;
-  }
-
-  // índice de temas: sugestões, lista completa e autocompletar
-  function tmMontarIndice(){
-    if(!TEMAS.length){$('toggle-temas-lista').style.display='none';return;}
-    $('tema-datalist').innerHTML=TEMAS.map(t=>`<option value="${escDev(tmCurto(t))}"></option>`).join('');
-    $('tema-sugestoes').innerHTML=TM_SUGESTOES.map(id=>TEMAS.find(t=>t.id===id)).filter(Boolean)
-      .map(t=>`<span class="ex-tag" data-q="${escDev(tmCurto(t))}">${escDev(tmCurto(t))}</span>`).join('');
-    const cats=[],por={};
-    TEMAS.forEach(t=>{if(!por[t.cat]){por[t.cat]=[];cats.push(t.cat);}por[t.cat].push(t);});
-    $('temas-lista').innerHTML=cats.map(c=>`<div class="tm-cat">${escDev(c)}</div><div class="examples">`+
-      por[c].map(t=>`<span class="ex-tag" data-q="${escDev(tmCurto(t))}" title="${escDev(t.nome)}">${escDev(tmCurto(t))}</span>`).join('')+'</div>').join('');
-  }
-
-  // identifica o(s) tema(s) que a consulta representa
-  function tmAcharTemas(qn){
-    const rq=tmRadical(qn),out=[];
-    for(const t of TEMAS){
-      if(!t._al)t._al=[t.nome,...t.alias].map(tmNorm);
-      let nota=0;
-      for(const a of t._al){
-        let n=0;
-        const cobre=qn.length>=5&&qn.length>=a.length*0.5;
-        if(a===qn)n=100;
-        else if(cobre&&a.startsWith(qn))n=80;
-        else if(a.length>=4&&qn.startsWith(a+' '))n=70;
-        else if(cobre&&a.includes(qn))n=60;
-        else if(a.length>=4&&(' '+qn+' ').includes(' '+a+' '))n=55;
-        else{
-          const ra=tmRadical(a);
-          if(ra.length>=4&&rq.length>=4&&(ra===rq||(Math.min(ra.length,rq.length)>=5&&(ra.startsWith(rq)||rq.startsWith(ra)))))n=50;
-        }
-        if(n>nota)nota=n;
-      }
-      if(rq.length>=5)for(const p of t.palavras){if(p.length>=4&&(rq.startsWith(p)||p.startsWith(rq)))nota=Math.max(nota,45);}
-      if(nota)out.push({tema:t,nota});
-    }
-    return out.sort((a,b)=>b.nota-a.nota);
-  }
-
-  // consulta ao banco (pagina em blocos de 1000 linhas, limite do servidor)
-  async function tmConsultar(stems,and){
-    const grupo=and
-      ?stems.map(s=>'&texto=imatch.'+encodeURIComponent('[[:<:]]'+tmPadraoPG(s))).join('')
-      :'&texto=imatch.'+encodeURIComponent('[[:<:]]('+stems.map(tmPadraoPG).join('|')+')');
-    const tabs=[['versiculos_AntigoTestamento','AT',livrosAT],['versiculos_NovoTestamento','NT',livrosNT]];
-    const partes=await Promise.all(tabs.map(async([tabela,tipo,livros])=>{
-      const base=`${BASE}/rest/v1/${tabela}?select=id_livro,capitulo,versiculo&order=id_livro,capitulo,versiculo${grupo}`;
-      const h={apikey:KEY,Authorization:'Bearer '+KEY};
-      const r=await fetch(base+`&limit=${TM_PAGINA}`,{headers:{...h,Prefer:'count=exact'}});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const total=parseInt((r.headers.get('content-range')||'').split('/')[1],10)||0;
-      let rows=await r.json();
-      const alvo=Math.min(total,TM_MAX_LINHAS),passo=rows.length||1;
-      if(rows.length<alvo){
-        const extra=[];
-        for(let off=rows.length;off<alvo;off+=passo)extra.push(fetch(base+`&limit=${passo}&offset=${off}`,{headers:h}).then(x=>x.json()));
-        (await Promise.all(extra)).forEach(p=>{rows=rows.concat(p);});
-      }
-      return {tabela,tipo,livros,total,rows};
-    }));
-    return {partes,grupo};
-  }
-  function tmAgrupar(partes){
-    const grupos=[];
-    for(const p of partes){
-      const mapa=new Map();
-      p.rows.forEach(r=>{if(!mapa.has(r.id_livro))mapa.set(r.id_livro,[]);mapa.get(r.id_livro).push(r);});
-      mapa.forEach((rows,id)=>{
-        const livro=p.livros.find(l=>l.id_livro===id)||{nome:'Livro '+id,abbrev:''};
-        grupos.push({key:p.tipo+'-'+id,tipo:p.tipo,tabela:p.tabela,id,livro,rows,carregados:0});
-      });
-    }
-    return grupos;
-  }
-  // "3,16; 5,2-4.7" a partir da lista de (capítulo, versículo)
-  function tmRefsCompactas(rows,max,livro){
-    const caps=new Map();
-    rows.forEach(r=>{if(!caps.has(r.capitulo))caps.set(r.capitulo,[]);caps.get(r.capitulo).push(r.versiculo);});
-    const partes=[];
-    caps.forEach((vs,c)=>{
-      vs.sort((a,b)=>a-b);
-      const faixas=[];let ini=vs[0],ant=vs[0];
-      for(let i=1;i<=vs.length;i++){
-        if(vs[i]===ant+1){ant=vs[i];continue;}
-        faixas.push(ini===ant?String(ini):ini+'-'+ant);
-        ini=vs[i];ant=vs[i];
-      }
-      partes.push(tmCapLabel(livro,c)+','+faixas.join('.'));
-    });
-    return partes.length>max?partes.slice(0,max).join('; ')+'; … (+'+(partes.length-max)+')':partes.join('; ');
-  }
-
-  // montagem do HTML
-  function tmResolver(str){
-    const m=String(str).match(/^(\d?[a-z]+)\s+(.+)$/i);
-    const livro=m&&livrosTodos.find(l=>(l.abbrev||'').toLowerCase()===m[1].toLowerCase());
-    if(!livro)return null;
-    const ref=parseSingleRef(m[2],null,livro);
-    return ref&&!ref.error?ref:null;
-  }
-  function tmItemRef(par){
-    const str=par[0],label=String(par[1]||'').replace(/["“”]/g,'');
-    const m=str.match(/^(\d?[a-z]+)\s+(.+)$/i);
-    const livro=m&&livrosTodos.find(l=>(l.abbrev||'').toLowerCase()===m[1].toLowerCase());
-    if(!livro)return '';
-    const rest=m[2].replace(/^(\d+)/,x=>livro.abbrev==='sl'?tmCapLabel(livro,x):x);
-    return `<div class="tm-item" data-ref="${escDev(str)}"><div class="tm-item-top"><div class="tm-item-txt"><span class="tm-ref">${escDev(livro.nome)} ${escDev(rest)}</span><span class="tm-lbl">${escDev(label)}</span></div><i class="ti ti-chevron-right tm-chev"></i></div><div class="tm-item-body"></div></div>`;
-  }
-  function tmHtmlTema(t,det){
-    return `<div class="tm-head"><i class="ti ti-bulb" style="font-size:20px;color:var(--info);margin-top:2px"></i><div style="flex:1"><h3>${escDev(t.nome)}</h3><div class="tm-desc">${escDev(det.desc)}</div></div></div>`+
-      `<div class="tm-sec"><span>Passagens-chave</span><small>${det.refs.length} passagens · toque para ler</small></div>`+
-      `<div class="tm-nota">Seleção de passagens para estudo e oração. Para aprofundar, consulte o Catecismo da Igreja Católica e o seu pároco.</div>`+
-      det.refs.map(tmItemRef).join('');
-  }
-  function tmHtmlOcorrencias(est,titulo,sub){
-    const totalV=est.partes.reduce((a,p)=>a+p.total,0);
-    const lidos=est.partes.reduce((a,p)=>a+p.rows.length,0);
-    let h=`<div class="tm-sec"><span>${titulo}</span><small>${totalV} versículo${totalV!==1?'s':''} em ${est.grupos.length} livro${est.grupos.length!==1?'s':''}</small></div>`;
-    if(sub)h+=`<div class="tm-nota">${sub}</div>`;
-    if(lidos<totalV)h+=`<div class="tm-nota">Mostrando os primeiros ${lidos} de ${totalV} versículos, na ordem da Bíblia. Use mais palavras para refinar a busca.</div>`;
-    est.grupos.forEach(g=>{
-      const badge=g.tipo==='AT'?'<span class="badge badge-at">AT</span>':'<span class="badge badge-nt">NT</span>';
-      h+=`<div class="tm-livro" data-key="${g.key}"><div class="tm-livro-top">${badge}<span class="tm-livro-nome">${escDev(g.livro.nome)}</span><span class="tm-cnt">${g.rows.length}</span><i class="ti ti-chevron-right tm-chev" style="margin-left:auto"></i></div>`+
-        `<div class="tm-livro-refs">${escDev(tmRefsCompactas(g.rows,14,g.livro))}</div><div class="tm-livro-corpo" id="tm-corpo-${g.key}"></div></div>`;
-    });
-    return h;
-  }
-  function tmHtmlChips(titulo,temas){
-    if(!temas.length)return '';
-    return `<div class="tm-sec"><span>${titulo}</span></div><div class="examples">`+
-      temas.map(t=>`<span class="ex-tag" data-q="${escDev(tmCurto(t))}" title="${escDev(t.nome)}">${escDev(tmCurto(t))}</span>`).join('')+'</div>';
-  }
-  function tmVersosHtml(data){
-    const multi=new Set(data.map(v=>v.capitulo)).size>1;
-    return '<div class="verses" style="line-height:2">'+data.map((v,i)=>{
-      const cl=multi&&(i===0||data[i-1].capitulo!==v.capitulo)?`<span class="verse-part" style="margin-right:4px;font-size:11px">[${v.capitulo}]</span>`:'';
-      return `<span>${cl}<sup>${v.versiculo}</sup>${escDev(v.texto)} </span>`;
-    }).join('')+'</div>';
-  }
-
-  // pesquisa principal
-  async function tmPesquisar(texto){
-    const alvo=$('result-tema');
-    const qn=tmNorm(texto);
-    if(qn.replace(/[^a-z0-9]/g,'').length<2){alvo.innerHTML='<div class="msg"><i class="ti ti-info-circle"></i>Digite pelo menos 2 letras.</div>';return;}
-    const seq=++tmSeq;
-    alvo.innerHTML='<div class="msg loading"><i class="ti ti-loader"></i>Buscando…</div>';
-    try{
-      await Promise.all([tmEsperarLivros(),tmCarregarIndice()]);
-      const achados=tmAcharTemas(qn);
-      const principal=achados.length&&achados[0].nota>=50?achados[0].tema:null;
-      let html='',stems=[],and=false,titulo='',sub='';
-      if(principal){
-        html+=tmHtmlTema(principal,await tmDetalhe(principal));
-        stems=principal.palavras.slice();
-        const dig=qn.split(' ').filter(w=>w.length>=2&&!TM_STOP.has(w));
-        if(dig.length===1){
-          const s=dig[0].length<=4?dig[0]+'=':tmRadical(dig[0]),b=s.replace(/=$/,'');
-          if(!stems.some(p=>p===b||(!p.includes(' ')&&(p.startsWith(b)||b.startsWith(p)))))stems.push(s);
-        }
-        titulo='Onde aparecem as palavras do tema';
-        sub='Versículos do texto bíblico que contêm palavras ligadas a este tema.';
-      }else{
-        const toks=qn.split(' ').filter(w=>w.length>=2&&!TM_STOP.has(w));
-        stems=toks.map(w=>w.length<=4?w+'=':tmRadical(w));
-        and=stems.length>1;
-        titulo='Onde aparece “'+escDev(texto.trim())+'”';
-        sub=and?'Versículos que contêm todas as palavras digitadas.':'';
-      }
-      let est=null,totalV=0;
-      if(stems.length){
-        const cons=await tmConsultar(stems,and);
-        if(seq!==tmSeq)return;
-        est={...cons,stems,and,grupos:tmAgrupar(cons.partes),re:tmRegexRealce(stems)};
-        totalV=cons.partes.reduce((a,p)=>a+p.total,0);
-        tmEstado=est;
-        if(totalV>0)html+=tmHtmlOcorrencias(est,titulo,sub);
-      }else tmEstado=null;
-      if(!principal&&totalV===0){
-        html+='<div class="msg"><i class="ti ti-search-off"></i>Nenhum versículo encontrado para “'+escDev(texto.trim())+'”. Tente outra palavra ou escolha um tema.</div>';
-      }
-      const rel=[];
-      if(principal)(principal.rel||[]).forEach(id=>{const t=TEMAS.find(x=>x.id===id);if(t)rel.push(t);});
-      achados.slice(principal?1:0).forEach(a=>{if(!rel.includes(a.tema)&&a.tema!==principal)rel.push(a.tema);});
-      html+=tmHtmlChips(principal?'Temas relacionados':'Temas que podem ajudar',rel.slice(0,principal?6:4));
-      if(!principal&&totalV===0&&!rel.length){
-        html+=tmHtmlChips('Experimente um destes temas',TM_SUGESTOES.map(id=>TEMAS.find(t=>t.id===id)).filter(Boolean).slice(0,8));
-      }
-      if(seq!==tmSeq)return;
-      alvo.innerHTML=html;
-      alvo.scrollIntoView({behavior:'smooth',block:'nearest'});
-    }catch(e){
-      if(seq!==tmSeq)return;
-      alvo.innerHTML='<div class="msg err-msg"><i class="ti ti-alert-circle"></i>Não foi possível buscar agora. Verifique a conexão e tente de novo.</div>';
-    }
-  }
-  function tmBuscarTexto(q){$('inp-tema').value=q;tmPesquisar(q);}
-
-  // interações: abrir passagem-chave, abrir livro, mostrar mais, contexto
-  async function tmToggleRef(item){
-    item.classList.toggle('open');
-    if(!item.classList.contains('open')||item.dataset.ok)return;
-    const corpo=item.querySelector('.tm-item-body');
-    corpo.innerHTML='<div class="msg loading" style="padding:.8rem"><i class="ti ti-loader"></i>Carregando…</div>';
-    const ref=tmResolver(item.dataset.ref);
-    if(!ref){corpo.innerHTML='<div class="tm-dica">Passagem não encontrada.</div>';return;}
-    const res=await fetchRef(ref);
-    if(res.error||!res.data.length){corpo.innerHTML='<div class="tm-dica">Não foi possível carregar o texto agora.</div>';return;}
-    corpo.innerHTML=tmVersosHtml(res.data);
-    item.dataset.ok='1';
-  }
-  function tmToggleLivro(el){
-    el.classList.toggle('open');
-    if(el.classList.contains('open')&&tmEstado){
-      const g=tmEstado.grupos.find(x=>x.key===el.dataset.key);
-      if(g&&!g.carregados)tmCarregarLivro(g.key);
-    }
-  }
-  async function tmCarregarLivro(key){
-    const est=tmEstado,g=est&&est.grupos.find(x=>x.key===key);
-    if(!g)return;
-    const corpo=document.getElementById('tm-corpo-'+key);
-    const mais=corpo.querySelector('.tm-more');
-    if(mais)mais.disabled=true;
-    else corpo.innerHTML='<div class="msg loading" style="padding:.8rem"><i class="ti ti-loader"></i>Carregando…</div>';
-    try{
-      const rows=await api(g.tabela,`select=capitulo,versiculo,texto&id_livro=eq.${g.id}&order=capitulo,versiculo${est.grupo}&limit=${TM_LOTE}&offset=${g.carregados}`);
-      if(est!==tmEstado)return;
-      const html=rows.map(r=>`<div class="tm-v" data-key="${key}" data-c="${r.capitulo}" data-v="${r.versiculo}"><span class="tm-v-ref" title="Ver contexto">${escDev(tmCapLabel(g.livro,r.capitulo))},${r.versiculo}</span><span class="tm-v-txt">${tmRealcar(r.texto,est.re)}</span><div class="tm-ctx" hidden></div></div>`).join('');
-      if(mais)mais.remove(); else corpo.innerHTML='';
-      corpo.insertAdjacentHTML('beforeend',html);
-      g.carregados+=rows.length;
-      if(g.carregados<g.rows.length)corpo.insertAdjacentHTML('beforeend',`<button class="tm-more" data-key="${key}">Mostrar mais (${g.rows.length-g.carregados})</button>`);
-      else if(!corpo.querySelector('.tm-dica'))corpo.insertAdjacentHTML('beforeend','<div class="tm-dica">Toque na referência de um versículo para ver o contexto.</div>');
-    }catch(e){
-      if(mais)mais.disabled=false;
-      else corpo.innerHTML='<div class="tm-dica">Não foi possível carregar os versículos agora.</div>';
-    }
-  }
-  async function tmContexto(vEl){
-    const box=vEl.querySelector('.tm-ctx');
-    if(!box.hidden){box.hidden=true;return;}
-    box.hidden=false;
-    if(box.dataset.ok)return;
-    const g=tmEstado&&tmEstado.grupos.find(x=>x.key===vEl.dataset.key);
-    if(!g)return;
-    const c=+vEl.dataset.c,v=+vEl.dataset.v;
-    box.innerHTML='<span class="tm-dica">Carregando contexto…</span>';
-    try{
-      const rows=await api(g.tabela,`select=versiculo,texto&id_livro=eq.${g.id}&capitulo=eq.${c}&versiculo=gte.${Math.max(1,v-3)}&versiculo=lte.${v+3}&order=versiculo`);
-      box.innerHTML=rows.map(r=>`<span class="${r.versiculo===v?'foco':''}"><sup>${r.versiculo}</sup>${escDev(r.texto)} </span>`).join('');
-      box.dataset.ok='1';
-    }catch(e){box.innerHTML='<span class="tm-dica">Não foi possível carregar o contexto.</span>';}
-  }
-
-  $('panel-tema').addEventListener('click',e=>{
-    const t=e.target;let el;
-    if((el=t.closest('.ex-tag'))){tmBuscarTexto(el.dataset.q);return;}
-    if((el=t.closest('.tm-item-top'))){tmToggleRef(el.parentElement);return;}
-    if((el=t.closest('.tm-livro-top'))){tmToggleLivro(el.parentElement);return;}
-    if((el=t.closest('.tm-more'))){tmCarregarLivro(el.dataset.key);return;}
-    if((el=t.closest('.tm-v-ref'))){tmContexto(el.closest('.tm-v'));return;}
   });
-  $('btn-tema').addEventListener('click',()=>tmPesquisar($('inp-tema').value));
-  $('inp-tema').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tmPesquisar($('inp-tema').value);}});
-  window.toggleTema=function(){
-    tmAberto=!tmAberto;
-    $('panel-tema').classList.toggle('open',tmAberto);
-    $('toggle-tema').classList.toggle('open',tmAberto);
-    if(tmAberto)tmCarregarIndice();
-  };
-  window.toggleTemasLista=function(){
-    tmListaAberta=!tmListaAberta;
-    $('temas-lista').classList.toggle('open',tmListaAberta);
-    $('toggle-temas-lista').classList.toggle('open',tmListaAberta);
-  };
-  // ── ORAÇÕES ──────────────────────────────────────────────────
-  let devOracoes=[],devTercos=[],devRosario=[],devSantissimo=[];
-  let orLoaded=false,terLoaded=false,rosLoaded=false,santLoaded=false;
-  function escDev(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/\x3C/g,'&lt;').replace(/\x3E/g,'&gt;')}
-
-  window.toggleOracoes=function(){
-    const p=$('panel-oracoes'),t=$('toggle-oracoes');
-    p.classList.toggle('open');t.classList.toggle('open');
-    if(p.classList.contains('open')&&!orLoaded)loadOracoes();
-  };
-
-  function loadOracoes(){
-    orLoaded=true;
-    api('oracoes','select=*&order=categoria.asc,ordem.asc')
-      .then(rows=>{
-        devOracoes=(rows||[]).filter(o=>{
-          const c=o.categoria.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-          return c!=='rosario'&&c!=='santissimo sacramento';
-        });
-        const cats={};
-        devOracoes.forEach(o=>{(cats[o.categoria]=cats[o.categoria]||[]).push(o);});
-        let html='';
-        Object.keys(cats).forEach(cat=>{
-          html+=`<div class="dev-cat"><i class="ti ti-cross" style="font-size:11px"></i> ${escDev(cat)}</div>`;
-          cats[cat].forEach(o=>{
-            html+=`<div class="dev-item" onclick="showOracao(${o.id},this)"><i class="ti ti-circle-dot"></i>${escDev(o.titulo)}</div>`;
-          });
-        });
-        $('list-oracoes').innerHTML=html||'<div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif">Nenhuma oração cadastrada.</div>';
-      })
-      .catch(()=>{$('list-oracoes').innerHTML='<div style="color:var(--danger);font-size:13px;font-family:system-ui,sans-serif">Erro ao carregar orações.</div>';});
-  }
-
-  // ── SANTÍSSIMO SACRAMENTO ────────────────────────────────────
-  window.toggleSantissimo=function(){
-    const p=$('panel-santissimo'),t=$('toggle-santissimo');
-    p.classList.toggle('open');t.classList.toggle('open');
-    if(p.classList.contains('open')&&!santLoaded)loadSantissimo();
-  };
-
-  function loadSantissimo(){
-    santLoaded=true;
-    api('oracoes','select=*&order=categoria.asc,ordem.asc')
-      .then(rows=>{
-        devSantissimo=(rows||[]).filter(o=>{
-          const c=o.categoria.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-          return c==='santissimo sacramento';
-        });
-        let html='';
-        devSantissimo.forEach(o=>{
-          html+=`<div class="dev-item" onclick="showOracao(${o.id},this)"><i class="ti ti-circle-dot"></i>${escDev(o.titulo)}</div>`;
-        });
-        $('list-santissimo').innerHTML=html||'<div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif">Nenhuma oração cadastrada.</div>';
-      })
-      .catch(()=>{$('list-santissimo').innerHTML='<div style="color:var(--danger);font-size:13px;font-family:system-ui,sans-serif">Erro ao carregar.</div>';});
-  }
-
-  // ── ROSÁRIO ───────────────────────────────────────────────────
-  window.toggleRosario=function(){
-    const p=$('panel-rosario'),t=$('toggle-rosario');
-    p.classList.toggle('open');t.classList.toggle('open');
-    if(p.classList.contains('open')&&!rosLoaded)loadRosario();
-  };
-
-  function loadRosario(){
-    rosLoaded=true;
-    Promise.all([
-      api('oracoes','select=*&order=categoria.asc,ordem.asc').catch(()=>[]),
-      api('tercos','select=*&ativo=eq.true&slug=eq.santo-rosario').catch(()=>[])
-    ]).then(([ors,ters])=>{
-      const rosOrs=(ors||[]).filter(o=>{
-        const c=o.categoria.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-        return c==='rosario';
-      });
-      devRosario=[...(ters||[]),...rosOrs];
-      let html='';
-      if(ters&&ters.length){
-        html+=`<div class="dev-cat"><i class="ti ti-rosette" style="font-size:11px"></i> Roteiro completo</div>`;
-        ters.forEach(t=>{
-          html+=`<div class="dev-item" onclick="showTerco('${escDev(t.slug)}',this)"><i class="ti ti-circle-dot"></i>${escDev(t.titulo)}${t.subtitulo?`<span class="dev-sub">${escDev(t.subtitulo)}</span>`:''}</div>`;
-        });
-      }
-      if(rosOrs.length){
-        html+=`<div class="dev-cat"><i class="ti ti-list" style="font-size:11px"></i> Mistérios e orações</div>`;
-        rosOrs.forEach(o=>{
-          html+=`<div class="dev-item" onclick="showOracao(${o.id},this)"><i class="ti ti-circle-dot"></i>${escDev(o.titulo)}</div>`;
-        });
-      }
-      $('list-rosario').innerHTML=html||'<div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif">Nenhum conteúdo cadastrado.</div>';
-    }).catch(()=>{$('list-rosario').innerHTML='<div style="color:var(--danger);font-size:13px;font-family:system-ui,sans-serif">Erro ao carregar rosário.</div>';});
-  }
-
-  // ── TERÇOS ───────────────────────────────────────────────────
-  window.toggleTercos=function(){
-    const p=$('panel-tercos'),t=$('toggle-tercos');
-    p.classList.toggle('open');t.classList.toggle('open');
-    if(p.classList.contains('open')&&!terLoaded)loadTercos();
-  };
-
-  function loadTercos(){
-    terLoaded=true;
-    api('tercos','select=*&ativo=eq.true&slug=neq.santo-rosario&order=ordem.asc')
-      .then(rows=>{
-        devTercos=rows||[];
-        let html='';
-        devTercos.forEach(t=>{
-          html+=`<div class="dev-item" onclick="showTerco('${escDev(t.slug)}',this)"><i class="ti ti-circle-dot"></i>${escDev(t.titulo)}${t.subtitulo?`<span class="dev-sub">${escDev(t.subtitulo)}</span>`:''}</div>`;
-        });
-        $('list-tercos').innerHTML=html||'<div style="font-size:13px;color:var(--text2);font-family:system-ui,sans-serif">Nenhum terço cadastrado.</div>';
-      })
-      .catch(()=>{$('list-tercos').innerHTML='<div style="color:var(--danger);font-size:13px;font-family:system-ui,sans-serif">Erro ao carregar terços.</div>';});
-  }
-
-  function showInlineDetail(triggerEl,html){
-    const card=triggerEl&&triggerEl.closest?triggerEl.closest('.card'):null;
-    if(!card){$('result-area').innerHTML=html;$('result-area').scrollIntoView({behavior:'smooth'});return;}
-    let detail=document.getElementById('inline-detail');
-    if(!detail){detail=document.createElement('div');detail.id='inline-detail';}
-    card.insertAdjacentElement('afterend',detail);
-    detail.innerHTML=html;
-    detail.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-
-  function findOracao(id){
-    return devOracoes.find(x=>x.id===id)||(devRosario||[]).find(x=>x.id===id)||(devSantissimo||[]).find(x=>x.id===id)||null;
-  }
-
-  function oracaoHtml(o){
-    const idx=devSantissimo.findIndex(x=>x.id===o.id);
-    const inSeq=idx!==-1;
-    const prev=inSeq&&idx>0?devSantissimo[idx-1]:null;
-    const next=inSeq&&idx<devSantissimo.length-1?devSantissimo[idx+1]:null;
-    const nav=inSeq?`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border)">
-        ${prev?`<button onclick="showOracaoNav(${prev.id})"><i class="ti ti-chevron-left"></i> Anterior</button>`:'<span></span>'}
-        <span style="font-size:12px;color:var(--text2);font-family:system-ui,sans-serif">${idx+1} / ${devSantissimo.length}</span>
-        ${next?`<button class="btn-primary" onclick="showOracaoNav(${next.id})">Próxima <i class="ti ti-chevron-right"></i></button>`:'<span></span>'}
-      </div>`:'';
-    return `<div class="card">
-      <div class="ref-header">
-        <i class="ti ti-cross" style="font-size:20px;color:var(--info);margin-top:2px"></i>
-        <div style="flex:1">
-          <div class="ref-title">${escDev(o.titulo)}</div>
-          <div class="ref-meta"><span class="badge badge-sl">${escDev(o.categoria)}</span></div>
-        </div>
-      </div>
-      <div class="oracao-texto">${escDev(o.texto)}</div>
-      ${nav}
-    </div>`;
-  }
-
-  window.showOracao=function(id,el){
-    const o=findOracao(id);
-    if(!o)return;
-    showInlineDetail(el,oracaoHtml(o));
-  };
-
-  window.showOracaoNav=function(id){
-    const o=findOracao(id);
-    if(!o)return;
-    const detail=document.getElementById('inline-detail');
-    if(!detail)return;
-    detail.innerHTML=oracaoHtml(o);
-    detail.scrollIntoView({behavior:'smooth',block:'start'});
-  };
-
-  window.showTerco=function(slug,el){
-    const todos=[...(devTercos||[]),(devRosario||[]).filter(x=>x.slug)].flat();
-    const t=todos.find(x=>x.slug===slug);if(!t)return;
-    const partes=(t.conteudo&&t.conteudo.partes)||[];
-    let body='';
-    partes.forEach(p=>{
-      const rep=p.repeticoes&&p.repeticoes>1?`<span class="terco-rep">${p.repeticoes}x</span>`:'';
-      body+=`<div class="terco-parte">
-        <div class="terco-local">${escDev(p.local||'')}${p.oracao?' · '+escDev(p.oracao):''} ${rep}</div>`;
-      if(p.texto)body+=`<div class="oracao-texto" style="font-size:15px">${escDev(p.texto)}</div>`;
-      if(p.instrucao)body+=`<div style="font-size:13.5px;font-style:italic;color:var(--text2);font-family:system-ui,sans-serif">${escDev(p.instrucao)}</div>`;
-      if(p.opcoes){
-        if(p.opcoes.itens){
-          body+=`<ul class="terco-misterios">${p.opcoes.itens.map(i=>`<li>${escDev(i)}</li>`).join('')}</ul>`;
-        } else {
-          Object.keys(p.opcoes).forEach(k=>{
-            const g=p.opcoes[k];
-            if(Array.isArray(g)){
-              body+=`<ul class="terco-misterios">${g.map(i=>`<li>${escDev(i)}</li>`).join('')}</ul>`;
-            } else if(g&&g.itens){
-              body+=`<div class="terco-grupo">${escDev(k)}${g.dias?` <span style="font-weight:400;color:var(--text2)">(${escDev(g.dias)})</span>`:''}</div>
-              <ul class="terco-misterios">${g.itens.map(i=>`<li>${escDev(i)}</li>`).join('')}</ul>`;
-            }
-          });
-        }
-      }
-      body+=`</div>`;
-    });
-    const html=`<div class="card">
-      <div class="ref-header">
-        <i class="ti ti-rosette" style="font-size:20px;color:#0f6e56;margin-top:2px"></i>
-        <div style="flex:1">
-          <div class="ref-title" style="color:#0f6e56">${escDev(t.titulo)}</div>
-          <div class="ref-meta">${t.subtitulo?`<span>${escDev(t.subtitulo)}</span>`:''}<span class="badge badge-sl">${escDev(t.categoria)}</span>${t.classificacao?`<span class="badge badge-lit">${escDev(t.classificacao)}</span>`:''}</div>
-        </div>
-      </div>
-      ${t.resumo?`<div style="font-size:14px;color:var(--text2);font-family:system-ui,sans-serif;margin-bottom:12px;font-style:italic">${escDev(t.resumo)}</div>`:''}
-      ${body}
-      ${t.observacoes?`<div style="font-size:12.5px;color:var(--text2);font-family:system-ui,sans-serif;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--border)"><i class="ti ti-info-circle" style="vertical-align:-1px"></i> ${escDev(t.observacoes)}</div>`:''}
-    </div>`;
-    showInlineDetail(el,html);
-  };
-
-  // ── FORMULÁRIO MANUAL ────────────────────────────────────────
-  function getLivrosFiltrados(){
-    const t=$('sel-testamento').value;
-    if(t==='SL')return livrosTodos.filter(l=>l.abbrev==='Sl'||norm(l.nome)==='salmos');
-    if(t==='AT')return livrosAT;
-    if(t==='NT')return livrosNT;
-    return livrosTodos;
-  }
-
-  function renderDD(list){
-    const dd=$('livro-dd');
-    if(!list||!list.length){dd.style.display='none';return;}
-    dd.innerHTML=list.map((l,i)=>
-      `<div class="livro-dd-item" data-idx="${i}">
-        <span>${l.nome}</span><span class="livro-abbrev">${l.abbrev||''}</span>
-      </div>`
-    ).join('');
-    dd.style.display='block';
-    dd.querySelectorAll('.livro-dd-item').forEach(el=>{
-      el.addEventListener('mousedown',e=>{
-        e.preventDefault();selectLivro(list[+el.dataset.idx]);
-      });
-    });
-  }
-
-  function selectLivro(livro){
-    livroSel=livro;
-    $('inp-livro').value=`${livro.nome}  (${livro.abbrev||''})`;
-    $('livro-dd').style.display='none';
-    $('inp-cap').max=livro.capitulos||999;
-    $('inp-cap').placeholder=livro.capitulos?`1–${livro.capitulos}`:'ex:1';
-    $('inp-cap').value='';$('inp-vers').value='';
-  }
-
-  $('inp-livro').addEventListener('input',()=>{
-    const q=$('inp-livro').value.trim().toLowerCase();
-    livroSel=null;
-    const lista=getLivrosFiltrados();
-    if(!q){renderDD(lista);return;}
-    renderDD(lista.filter(l=>(l.nome&&l.nome.toLowerCase().includes(q))||(l.abbrev&&l.abbrev.toLowerCase().includes(q))));
-  });
-  $('inp-livro').addEventListener('focus',()=>renderDD(getLivrosFiltrados()));
-  $('inp-livro').addEventListener('blur',()=>setTimeout(()=>$('livro-dd').style.display='none',200));
-  $('sel-testamento').addEventListener('change',()=>{
-    livroSel=null;$('inp-livro').value='';$('inp-cap').value='';$('inp-vers').value='';
-    setTimeout(()=>{$('inp-livro').focus();renderDD(getLivrosFiltrados());},50);
-  });
-
-  $('btn-manual').addEventListener('click',async()=>{
-    const target=$('result-manual');
-    if(!livroSel){showMsg('error','Selecione um livro.',target);return;}
-    const capV=$('inp-cap').value.trim();
-    if(!capV){showMsg('error','Informe o capítulo.',target);return;}
-    const cap=parseInt(capV);
-    const versStr=$('inp-vers').value.trim();
-    const refStr=`${livroSel.abbrev} ${cap}${versStr?','+versStr:''}`;
-    await doSearch(refStr,target);
-  });
-  $('inp-cap').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-manual').click()});
-  $('inp-vers').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-manual').click()});
-
-  function showMsg(type,msg,target){
-    target.innerHTML=type==='error'
-      ?`<div class="msg err-msg"><i class="ti ti-alert-circle"></i>${msg}</div>`
-      :`<div class="msg"><i class="ti ti-info-circle"></i>${msg}</div>`;
-  }
-
-  // ── CARREGAR LIVROS ──────────────────────────────────────────
-  const qs='select=id_livro,nome,abbrev,testamento,capitulos,grupo,autor&order=id_livro';
-  Promise.all([
-    api('livros_AntigoTestamento',qs),
-    api('livros_NovoTestamento',qs)
-  ]).then(([at,nt])=>{
-    livrosAT=Array.isArray(at)?at.filter(l=>l.nome!=null&&l.id_livro!=null):[];
-    livrosNT=Array.isArray(nt)?nt.filter(l=>l.nome!=null&&l.id_livro!=null):[];
-    livrosTodos=[...livrosAT,...livrosNT];
-    $('inp-livro').disabled=false;
-    $('inp-livro').placeholder='Nome ou abreviatura...';
-  }).catch(err=>{
-    $('inp-livro').placeholder='Erro ao carregar';
-    console.error('Erro:',err);
-  });
-
-  // ── LITURGIA DIÁRIA ──────────────────────────────────────────
-  let litDataAtual=hojeISO();
-  let litAberto=false,litCarregado=false;
-
-  function hojeISO(){
-    const d=new Date(new Date().getTime()-3*60*60*1000);
-    return d.toISOString().split('T')[0];
-  }
-
-  function isoParaExibicao(iso){
-    const [y,m,d]=iso.split('-');
-    const diasSem=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-    const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-    const dt=new Date(y,m-1,d);
-    return`${diasSem[dt.getDay()]}, ${d} ${meses[m-1]} ${y}`;
-  }
-
-  function addDias(iso,n){
-    const d=new Date(iso);d.setDate(d.getDate()+n);
-    return d.toISOString().split('T')[0];
-  }
-
-  function litEsc(s){
-    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/\x3C/g,'&lt;').replace(/\x3E/g,'&gt;');
-  }
-
-  async function litFetchDia(iso){
-    // 1. Tenta Supabase
-    try{
-      const url=`${BASE}/rest/v1/liturgia_diaria?data=eq.${iso}&select=*&apikey=${KEY}`;
-      const res=await fetch(url,{headers:{apikey:KEY,Authorization:`Bearer ${KEY}`}});
-      if(res.ok){const arr=await res.json();if(arr.length>0)return{source:'supabase',row:arr[0]};}
-    }catch(e){/* fallback */}
-    // 2. API pública
-    const [y,m,d]=iso.split('-');
-    const res2=await fetch(`${LIT_API}/?dia=${d}&mes=${m}&ano=${y}`);
-    if(!res2.ok)throw new Error(`HTTP ${res2.status}`);
-    return{source:'api',raw:await res2.json()};
-  }
-
-  function litNormalizar(data){
-    if(data.source==='supabase'){
-      const r=data.row;
-      return{
-        liturgia:r.liturgia,cor:r.cor_liturgica,tem_segunda:r.tem_segunda_leitura,
-        oracao_coleta:r.oracao_coleta,oracao_oferendas:r.oracao_oferendas,oracao_comunhao:r.oracao_comunhao,
-        antifona_entrada:r.antifona_entrada,antifona_comunhao:r.antifona_comunhao,
-        primeiraLeitura:r.primeira_leitura||[],salmo:r.salmo||[],
-        segundaLeitura:r.segunda_leitura||[],evangelho:r.evangelho||[],
-      };
-    }
-    const raw=data.raw;const leit=raw.leituras||{};const ors=raw.oracoes||{};const ant=raw.antifonas||{};
-    return{
-      liturgia:raw.liturgia,cor:raw.cor,tem_segunda:(leit.segundaLeitura||[]).length>0,
-      oracao_coleta:ors.coleta,oracao_oferendas:ors.oferendas,oracao_comunhao:ors.comunhao,
-      antifona_entrada:ant.entrada,antifona_comunhao:ant.comunhao,
-      primeiraLeitura:leit.primeiraLeitura||[],salmo:leit.salmo||[],
-      segundaLeitura:leit.segundaLeitura||[],evangelho:leit.evangelho||[],
-    };
-  }
-
-  function litRenderLeitura(label,icon,leituras){
-    if(!leituras||!leituras.length)return'';
-    const l=leituras[0];
-    return`<div class="lit-leitura">
-      <div class="lit-leitura-label"><i class="ti ${icon}"></i> ${label}</div>
-      <div class="lit-leitura-ref">${litEsc(l.referencia||'')}</div>
-      <div class="lit-texto">${litEsc(l.texto||'')}</div>
-    </div>`;
-  }
-
-  function litRenderSalmo(salmo){
-    if(!salmo||!salmo.length)return'';
-    const s=salmo[0];
-    return`<div class="lit-leitura">
-      <div class="lit-leitura-label"><i class="ti ti-music"></i> Salmo Responsorial</div>
-      <div class="lit-leitura-ref">${litEsc(s.referencia||'')}</div>
-      ${s.refrao?`<div class="lit-salmo-refrao">R.: ${litEsc(s.refrao)}</div>`:''}
-      <div class="lit-texto">${litEsc(s.texto||'')}</div>
-    </div>`;
-  }
-
-  function litRenderSecao(id,label,conteudo){
-    if(!conteudo)return'';
-    return`<div class="lit-divider"></div>
-      <div class="lit-sec-label" id="litsec-lbl-${id}" onclick="litToggleSec('${id}')">
-        <i class="ti ti-chevron-right"></i> ${label}
-      </div>
-      <div class="lit-sec-body" id="litsec-body-${id}">
-        <div class="lit-oracao">${litEsc(conteudo)}</div>
-      </div>`;
-  }
-
-  function litRenderAntifonas(entrada,comunhao){
-    if(!entrada&&!comunhao)return'';
-    const itens=[];
-    if(entrada)itens.push(`<div style="margin-bottom:8px"><div class="lit-leitura-label" style="margin-bottom:4px"><i class="ti ti-door-enter"></i> Antífona de Entrada</div><div class="lit-antifona">${litEsc(entrada)}</div></div>`);
-    if(comunhao)itens.push(`<div><div class="lit-leitura-label" style="margin-bottom:4px"><i class="ti ti-heart"></i> Antífona de Comunhão</div><div class="lit-antifona">${litEsc(comunhao)}</div></div>`);
-    return`<div class="lit-divider"></div>
-      <div class="lit-sec-label" id="litsec-lbl-antifonas" onclick="litToggleSec('antifonas')">
-        <i class="ti ti-chevron-right"></i> Antífonas
-      </div>
-      <div class="lit-sec-body" id="litsec-body-antifonas">${itens.join('')}</div>`;
-  }
-
-  // Armazena evangelho atual para o comentário
-  let litEvangelhoAtual=[];
-
-  function litRender(lit){
-    const cor=lit.cor||'Verde';
-    litEvangelhoAtual=lit.evangelho||[];
-    $('lit-subtitle-header').textContent=lit.liturgia||'Liturgia Diária';
-    const temEv=lit.evangelho&&lit.evangelho.length>0;
-    $('lit-content').innerHTML=`
-      <div class="lit-titulo">${litEsc(lit.liturgia||'')}</div>
-      <span class="lit-cor ${litEsc(cor)}"><i class="ti ti-circle-filled" style="font-size:8px"></i> ${litEsc(cor)}</span>
-      ${litRenderLeitura('Primeira Leitura','ti-book',lit.primeiraLeitura)}
-      ${lit.primeiraLeitura.length?'<div class="lit-divider"></div>':''}
-      ${litRenderSalmo(lit.salmo)}
-      ${lit.salmo.length?'<div class="lit-divider"></div>':''}
-      ${lit.tem_segunda?litRenderLeitura('Segunda Leitura','ti-book-2',lit.segundaLeitura):''}
-      ${lit.tem_segunda&&lit.segundaLeitura.length?'<div class="lit-divider"></div>':''}
-      ${litRenderLeitura('Evangelho','ti-star',lit.evangelho)}
-      ${temEv?`<button class="btn-primary ev-btn" onclick="gerarComentario()"><i class="ti ti-sparkles"></i> Comentário do Evangelista</button><div id="ev-comentario"></div>`:''}
-      ${litRenderSecao('coleta','Oração de Entrada (Coleta)',lit.oracao_coleta)}
-      ${litRenderSecao('oferendas','Oração sobre as Oferendas',lit.oracao_oferendas)}
-      ${litRenderSecao('comunhao','Oração após a Comunhão',lit.oracao_comunhao)}
-      ${litRenderAntifonas(lit.antifona_entrada,lit.antifona_comunhao)}`;
-  }
-
-  window.litToggleSec=function(id){
-    const lbl=$(`litsec-lbl-${id}`),body=$(`litsec-body-${id}`);
-    if(!lbl||!body)return;
-    lbl.classList.toggle('open');body.classList.toggle('open');
-  };
-
-  window.toggleLiturgia=function(){
-    const panel=$('panel-liturgia'),toggle=$('toggle-liturgia');
-    litAberto=!litAberto;
-    panel.classList.toggle('open',litAberto);
-    toggle.classList.toggle('open',litAberto);
-    if(litAberto&&!litCarregado){litCarregado=true;litCarregarData(hojeISO());}
-  };
-
-  window.litCarregarData=async function(iso){
-    if(!iso)return;
-    litDataAtual=iso;
-    $('lit-date-lbl').textContent=isoParaExibicao(iso);
-    $('lit-date-inp').value=iso;
-    $('lit-content').innerHTML='<div class="lit-loading"><i class="ti ti-loader"></i> Carregando...</div>';
-    try{
-      const data=await litFetchDia(iso);
-      litRender(litNormalizar(data));
-    }catch(e){
-      $('lit-content').innerHTML=`<div class="lit-erro"><i class="ti ti-alert-circle"></i> Não foi possível carregar a liturgia para esta data.<br><small>${e.message}</small></div>`;
-    }
-  };
-
-  window.litNavDia=function(n){litCarregarData(addDias(litDataAtual,n));};
-
-  // ── COMENTÁRIO DO EVANGELISTA ────────────────────────────────
-  window.gerarComentario=async function(){
-    const box=$('ev-comentario');
-    if(!box)return;
-    if(!litEvangelhoAtual||!litEvangelhoAtual.length){
-      box.innerHTML='<div class="ev-loading">Evangelho não disponível.</div>';return;
-    }
-    const ev=litEvangelhoAtual[0];
-    const ref=ev.referencia||'';
-    const texto=ev.texto||'';
-    box.innerHTML='<div class="ev-loading"><i class="ti ti-loader"></i> O Evangelista está meditando…</div>';
-    try{
-      const res=await fetch('https://api.anthropic.com/v1/messages',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          model:'claude-sonnet-4-6',
-          max_tokens:1000,
-          system:`Você é um exegeta católico experiente, respeitoso da Tradição e do Magistério da Igreja.
-Escreva UM parágrafo de contextualização histórica e teológica do trecho do Evangelho fornecido.
-O comentário deve:
-- Situar o texto no contexto cultural e histórico do tempo de Jesus
-- Destacar o sentido teológico central da perícope
-- Ser acessível a fiéis leigos, sem jargão acadêmico excessivo
-- Ter entre 120 e 180 palavras
-- Ser escrito em português do Brasil, tom pastoral e respeitoso
-Responda APENAS com o parágrafo, sem título, sem saudação, sem assinatura.`,
-          messages:[{role:'user',content:`Referência: ${ref}
-
-Texto:
-${texto}`}]
-        })
-      });
-      const data=await res.json();
-      const comentario=data.content&&data.content[0]&&data.content[0].text||'';
-      if(!comentario)throw new Error('Resposta vazia');
-      box.innerHTML=`<div class="ev-box">
-        <div class="ev-box-header"><i class="ti ti-sparkles"></i> Comentário — ${litEsc(ref)}</div>
-        ${litEsc(comentario)}
-      </div>`;
-    }catch(e){
-      box.innerHTML=`<div class="ev-loading" style="color:var(--danger)"><i class="ti ti-alert-circle"></i> Erro ao gerar comentário. Tente novamente.</div>`;
-    }
-  };
-
-  // ── HINÁRIO ──────────────────────────────────────────────────
-  let hinLoaded=false, hinAberto=false;
-  window.hinCantos=[];
-  let hinView='cifra'; // 'cifra' | 'letra'
-
-  window.toggleHinario=function(){
-    const panel=$('panel-hinario'),toggle=$('toggle-hinario');
-    hinAberto=!hinAberto;
-    panel.classList.toggle('open',hinAberto);
-    toggle.classList.toggle('open',hinAberto);
-    if(hinAberto&&!hinLoaded)loadHinario();
-  };
-
-  function loadHinario(){
-    hinLoaded=true;
-    api('cantos','select=id,titulo,repertorio,momento,tempo_liturgico,tom,tema,cifra_url,letra_url&order=titulo.asc')
-      .then(rows=>{
-        window.hinCantos.length=0;
-        (rows||[]).forEach(r=>window.hinCantos.push(r));
-        renderHinLista(window.hinCantos);
-      })
-      .catch(()=>{
-        $('hin-area').innerHTML='<div class="hin-loading" style="color:var(--danger)"><i class="ti ti-alert-circle"></i> Erro ao carregar hinário.</div>';
-      });
-  }
-
-  function hinMomentoLabel(m){
-    const map={entrada:'Entrada',perdao:'Perdão',gloria:'Glória',aclamacao:'Aclamação',salmo:'Salmo',ofertorio:'Ofertório',
-      santo:'Santo',paz:'Paz',cordeiro:'Cordeiro de Deus',comunhao:'Comunhão',acao_gracas:'Ação de Graças',
-      final:'Final',mariano:'Mariano',adoracao:'Adoração',amem:'Amém',pai_nosso:'Pai Nosso',mariano:'Mariano',adoracao:'Adoração'};
-    return map[m]||m||'';
-  }
-
-  function hinTempoLabel(t){
-    const map={advento:'Advento',natal:'Natal',quaresma:'Quaresma',pascoa:'Páscoa',
-      tempo_comum:'Tempo Comum',todos:'Todos os tempos'};
-    return map[t]||t||'';
-  }
-
-  window.renderHinLista = function renderHinLista(lista){
-    // Lê valores dos filtros fixos no HTML
-    const repertorioSel=$('hin-sel-repertorio')?$('hin-sel-repertorio').value:'';
-    const momentoSel=$('hin-sel-momento')?$('hin-sel-momento').value:'';
-    const tempoSel=$('hin-sel-tempo')?$('hin-sel-tempo').value:'';
-    const busca=$('hin-inp-busca')?$('hin-inp-busca').value.trim().toLowerCase():'';
-
-    // Mapeia chave simples para nome exato no banco
-    const repMap={livro:'Livro de Cantos',partes:'Músicas para Missa',tempos:'Músicas para Missa - Tempos',solenidades:'Músicas para Missa - Solenidades'};
-    const repFiltro=repMap[repertorioSel]||'';
-
-    let filtrado=(lista||[]).filter(c=>{
-      const okRepertorio=!repertorioSel||c.repertorio===repFiltro;
-      const okMomento=!momentoSel||c.momento===momentoSel;
-      const okTempo=!tempoSel||!c.tempo_liturgico||c.tempo_liturgico===tempoSel||c.tempo_liturgico==='todos';
-      const okBusca=!busca||
-        (c.titulo||'').toLowerCase().includes(busca)||
-        (c.tema||'').toLowerCase().includes(busca)||
-        (c.repertorio||'').toLowerCase().includes(busca);
-      return okRepertorio&&okMomento&&okTempo&&okBusca;
-    });
-
-    const total=(lista||[]).length;
-    $('hin-subtitle').textContent=`${total} canto${total!==1?'s':''} cadastrado${total!==1?'s':''}`;
-
-    // Só atualiza a área de resultados — filtros ficam intactos no HTML
-    let html='';
-    if(!filtrado.length){
-      html=`<div class="hin-empty"><i class="ti ti-music-off" style="display:block;font-size:28px;margin-bottom:6px;opacity:.4"></i>Nenhum canto encontrado.</div>`;
-    }else{
-      html=`<div class="hin-lista" id="hin-lista-items">`;
-      filtrado.forEach(c=>{
-        html+=`<div class="hin-item" data-id="${c.id}">
-          <div class="hin-titulo">${escDev(c.titulo)}</div>
-          <div class="hin-meta">
-            ${c.momento?`<span class="hin-tag hin-tag-momento">${escDev(hinMomentoLabel(c.momento))}</span>`:''}
-            ${c.tempo_liturgico?`<span class="hin-tag hin-tag-tempo">${escDev(hinTempoLabel(c.tempo_liturgico))}</span>`:''}
-            ${c.repertorio?`<span class="hin-tag hin-tag-rep">${escDev(c.repertorio)}</span>`:''}
-            ${c.tom?`<span class="hin-tag" style="background:rgba(140,90,30,.12);color:var(--text2)">Tom: ${escDev(c.tom)}</span>`:''}
-          </div>
-        </div>`;
-      });
-      html+=`</div>`;
-    }
-
-    $('hin-area').innerHTML=html;
-
-    // Event delegation para clique nos cantos
-    const listaEl=document.getElementById('hin-lista-items');
-    if(listaEl){
-      listaEl.addEventListener('click',function(e){
-        const item=e.target.closest('.hin-item');
-        if(!item)return;
-        showCanto(item.dataset.id);
-      });
-    }
-  }
-
-  window.showCanto=function(id){
-    // Usa == para comparar sem distinção de tipo (number vs string)
-    const c=window.hinCantos.find(x=>x.id==id);
-    if(!c){console.warn('Canto não encontrado:',id);return;}
-    hinView='cifra';
-    renderCantoDetalhe(c);
-  };
-
-  function renderCantoDetalhe(c){
-    const temCifra=c.cifra&&c.cifra.trim();
-    const temLetra=c.letra&&c.letra.trim();
-
-    // Destaca acordes na cifra: palavras em maiúscula isoladas tipo Am, G, C, F#m etc.
-    function destacarAcordes(txt){
-      return litEsc(txt).replace(/([A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?(?:\d+)?(?:\/[A-G][#b]?)?)/g,
-        '<span class="acorde">$1</span>');
-    }
-
-    let conteudo='';
-    if(temCifra||temLetra){
-      conteudo+=`<div class="hin-toggle-view">
-        ${temCifra?`<button id="hin-btn-cifra" class="${hinView==='cifra'?'ativo':''}" onclick="hinSetView('cifra','${c.id}')"><i class="ti ti-music"></i> Cifra</button>`:''}
-        ${temLetra?`<button id="hin-btn-letra" class="${hinView==='letra'?'ativo':''}" onclick="hinSetView('letra','${c.id}')"><i class="ti ti-align-left"></i> Só letra</button>`:''}
-      </div>`;
-      if(hinView==='cifra'&&temCifra){
-        conteudo+=`<div class="hin-cifra">${destacarAcordes(c.cifra)}</div>`;
-      }else if(temLetra){
-        conteudo+=`<div class="hin-letra-pura">${litEsc(c.letra)}</div>`;
-      }
-    }else{
-      // Sem texto mas pode ter URL dos PDFs
-      // Detecta se é PDF (livrodecantos) ou página (musicasparamissa)
-      const isPdf=c.cifra_url&&c.cifra_url.includes('.pdf');
-      const isPage=c.cifra_url&&!isPdf;
-      const iconCifra=isPdf?'<i class="ti ti-file-type-pdf" style="color:#a32d2d"></i>':'<i class="ti ti-external-link" style="color:#854f0b"></i>';
-      const labelCifra=isPdf?'Ver Cifra (PDF)':'Ver no site';
-      const linkCifra=c.cifra_url?`<a href="${c.cifra_url}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1px solid var(--border2);border-radius:var(--r);background:rgba(255,252,240,.95);color:var(--text);font-size:13px;font-family:system-ui,sans-serif;text-decoration:none;margin-right:8px">${iconCifra} ${labelCifra}</a>`:'';
-      const linkLetra=c.letra_url?`<a href="${c.letra_url}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1px solid var(--border2);border-radius:var(--r);background:rgba(255,252,240,.95);color:var(--text);font-size:13px;font-family:system-ui,sans-serif;text-decoration:none"><i class="ti ti-file-type-pdf" style="color:#5b3a8c"></i> Ver Letra (PDF)</a>`:'';
-      if(linkCifra||linkLetra){
-        conteudo+=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">${linkCifra}${linkLetra}</div>
-        <div class="hin-empty" style="margin-top:10px;font-size:11px">Cifra em texto não cadastrada. Use os PDFs acima ou adicione o texto na coluna <code>cifra</code> do Supabase.</div>`;
-      }else{
-        conteudo+=`<div class="hin-empty">Letra e cifra não cadastradas ainda.</div>`;
-      }
-    }
-
-    $('hin-area').innerHTML=`
-      <div class="hin-canto-header">
-        <div>
-          <div class="hin-canto-titulo">${escDev(c.titulo)}</div>
-          <div class="hin-meta" style="margin-top:4px">
-            ${c.momento?`<span class="hin-tag hin-tag-momento">${escDev(hinMomentoLabel(c.momento))}</span>`:''}
-            ${c.tempo_liturgico?`<span class="hin-tag hin-tag-tempo">${escDev(hinTempoLabel(c.tempo_liturgico))}</span>`:''}
-            ${c.repertorio?`<span class="hin-tag hin-tag-rep">${escDev(c.repertorio)}</span>`:''}
-            ${c.tom?`<span class="hin-tag" style="background:rgba(140,90,30,.12);color:var(--text2)">Tom: ${escDev(c.tom)}</span>`:''}
-          </div>
-        </div>
-        <button class="hin-btn-voltar" onclick="renderHinLista(hinCantos)"><i class="ti ti-arrow-left"></i> Voltar</button>
-      </div>
-      ${conteudo}`;
-  }
-
-  window.hinSetView=function(view,id){
-    hinView=view;
-    const c=window.hinCantos.find(x=>String(x.id)===String(id));
-    if(c)renderCantoDetalhe(c);
-  };
-
-
-
-})();
 </script>
 </body>
 </html>
