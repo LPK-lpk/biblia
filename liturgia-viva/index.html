@@ -163,6 +163,10 @@ mark.tm-hl{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
 .lit-leitura-ref{font-size:13px;font-weight:700;color:var(--text2);font-family:system-ui,sans-serif;margin-bottom:5px}
 .lit-texto{line-height:1.85;font-size:15.5px;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e}
 .lit-salmo-refrao{font-size:13.5px;font-weight:700;font-style:italic;color:var(--info);font-family:Georgia,serif;border-left:3px solid var(--info-bg);padding-left:10px;margin-bottom:6px;line-height:1.5}
+.lit-estrofe{margin:0 0 12px}
+.lit-estrofe:last-child{margin-bottom:0}
+.lit-aclamacao{margin-top:8px;font-size:15.5px;font-weight:700;font-family:Georgia,'Times New Roman',serif;color:#2c1a0e;line-height:1.7}
+.lit-resposta{color:var(--info)}
 .lit-divider{height:1px;background:var(--border);margin:14px 0}
 .lit-sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);font-family:system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:4px;user-select:none;padding:4px 0}
 .lit-sec-label i{transition:transform .2s}
@@ -1651,7 +1655,16 @@ body.em-secao .card .dev-panel{display:block;margin-top:0;padding-top:0;border-t
       <div class="lit-leitura-label"><i class="ti ${icon}"></i> ${label}</div>
       <div class="lit-leitura-ref">${litEsc(l.referencia||'')}</div>
       <div class="lit-texto">${litEsc(l.texto||'')}</div>
+      ${l.texto?litRenderAclamacao(label==='Evangelho'):''}
     </div>`;
+  }
+
+  // Aclamação e resposta ao final das leituras e do Evangelho
+  function litRenderAclamacao(evangelho){
+    const [frase,resposta]=evangelho
+      ?['Palavra da Salvação.','Glória a vós, Senhor.']
+      :['Palavra do Senhor.','Graças a Deus.'];
+    return`<div class="lit-aclamacao"><div>— ${frase}</div><div class="lit-resposta">R.: ${resposta}</div></div>`;
   }
 
   function litRenderSalmo(salmo){
@@ -1661,7 +1674,7 @@ body.em-secao .card .dev-panel{display:block;margin-top:0;padding-top:0;border-t
       <div class="lit-leitura-label"><i class="ti ti-music"></i> Salmo Responsorial</div>
       <div class="lit-leitura-ref">${litEsc(s.referencia||'')}</div>
       ${s.refrao?`<div class="lit-salmo-refrao">R.: ${litEsc(s.refrao)}</div>`:''}
-      <div class="lit-texto">${litEsc(s.texto||'')}</div>
+      <div class="lit-texto">${String(s.texto||'').split(/\n+/).filter(e=>e.trim()).map(e=>`<p class="lit-estrofe">${litEsc(e.trim())}</p>`).join('')}</div>
     </div>`;
   }
 
